@@ -26,6 +26,7 @@
     font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
   }
   .sheet {
+    position: relative;
     width: min(40rem, calc(100% - 32px));
     margin: 32px auto 48px;
     padding: 36px 32px 28px;
@@ -115,7 +116,17 @@
   .slip.aside p { color: var(--faint); }
   #status { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
   footer { margin-top: 28px; color: var(--faint); font-size: 13px; }
+  .generation {
+    position: absolute;
+    top: 36px;
+    right: 32px;
+    margin: 0;
+    color: var(--seal);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
   @media (max-width: 640px) {
+    .generation { top: 24px; right: 16px; }
     .sheet { width: min(100% - 20px, 40rem); margin-top: 12px; padding: 24px 16px 20px; }
     h1 { font-size: 42px; }
     .slip { grid-template-columns: auto minmax(0, 1fr); }
@@ -126,6 +137,7 @@
 </head>
 <body>
   <main class="sheet">
+    <p class="generation">第 2 次</p>
     <p class="kicker">离线的一页</p>
     <h1>拆开</h1>
     <p class="lede">贴上一段话。拆成句子。留下要的，放下不要的。</p>
