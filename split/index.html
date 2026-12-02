@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="把一段话拆成句子，留下要的，放下不要的。不上传。">
+<title>拆开</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f3efe6'/%3E%3Crect x='3' y='3' width='10' height='1.4' fill='%239c3b2e'/%3E%3Crect x='3' y='7.3' width='7' height='1.4' fill='%231c1915'/%3E%3Crect x='3' y='11.6' width='8' height='1.4' fill='%231c1915'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --faint: #8a8175;
+    --line: #ddd4c6;
+    --paper: #f7f3ea;
+    --desk: #e6dfd2;
+    --seal: #9c3b2e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .sheet {
+    position: relative;
+    width: min(40rem, calc(100% - 32px));
+    margin: 32px auto 48px;
+    padding: 36px 32px 28px;
+    background: var(--paper);
+    border: 1px solid #d9d0c2;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--seal);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-family: "Iowan Old Style", Palatino, "Songti SC", serif;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .lede { margin: 0 0 28px; color: var(--muted); line-height: 1.5; }
+  label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #fffdf8;
+    color: var(--ink);
+    font: 18px/1.6 "Iowan Old Style", Palatino, "Songti SC", serif;
+    resize: vertical;
+  }
+  textarea::placeholder { color: var(--faint); }
+  textarea:focus-visible, button:focus-visible {
+    outline: 2px solid var(--seal);
+    outline-offset: 2px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    cursor: pointer;
+  }
+  button.quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+  button:disabled { cursor: default; opacity: 0.45; }
+  #form-error { min-height: 1.4em; margin: 8px 0 0; color: var(--seal); font-size: 14px; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .bar p { margin: 0; color: var(--muted); }
+  .bar .spacer { margin-left: auto; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: line; }
+  .slip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    counter-increment: line;
+  }
+  .slip::before {
+    content: counter(line);
+    color: var(--seal);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .slip p {
+    margin: 0;
+    font-family: "Iowan Old Style", Palatino, "Songti SC", serif;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .slip.aside p { color: var(--faint); }
+  #status { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 28px; color: var(--faint); font-size: 13px; }
+  .generation {
+    position: absolute;
+    top: 36px;
+    right: 32px;
+    margin: 0;
+    color: var(--seal);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  @media (max-width: 640px) {
+    .generation { top: 24px; right: 16px; }
+    .sheet { width: min(100% - 20px, 40rem); margin-top: 12px; padding: 24px 16px 20px; }
+    h1 { font-size: 42px; }
+    .slip { grid-template-columns: auto minmax(0, 1fr); }
+    .slip button { grid-column: 2; justify-self: start; }
+    .bar .spacer { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <p class="generation">第 3 次</p>
+    <p class="kicker">离线的一页</p>
+    <h1>拆开</h1>
+    <p class="lede">贴上一段话。拆成句子。留下要的，放下不要的。</p>
+
+    <form id="composer">
+      <label for="source">原文</label>
+      <textarea id="source" placeholder="早上的光只落在桌角。咖啡凉了。有的句子要留下。"></textarea>
+      <p id="form-error" role="alert"></p>
+      <div class="row">
+        <button type="submit">拆开</button>
+        <button type="button" class="quiet" id="example">看一个例子</button>
+      </div>
+    </form>
+
+    <section id="desk" hidden>
+      <div class="bar">
+        <p id="count"></p>
+        <span class="spacer"></span>
+        <button type="button" class="quiet" id="edit">改原文</button>
+        <button type="button" id="copy">复制留下的</button>
+      </div>
+      <ol id="slips"></ol>
+      <p id="status" role="status"></p>
+    </section>
+
+    <footer>这一页没有服务器。文字只留在这台浏览器里。</footer>
+  </main>
+<script>
+const source = document.querySelector("#source");
+const composer = document.querySelector("#composer");
+const desk = document.querySelector("#desk");
+const slips = document.querySelector("#slips");
+const count = document.querySelector("#count");
+const formError = document.querySelector("#form-error");
+const status = document.querySelector("#status");
+const copyButton = document.querySelector("#copy");
+const storageKey = "chaikai.v1";
+const exampleText = "早上的光只落在桌角。咖啡凉了，句子还热着。有的话要留下，有的话只是路过。你读到这里，就可以把不要的放下。";
+
+let items = [];
+
+function sentences(raw) {
+  const text = String(raw || "").replace(/\r\n/g, "\n").trim();
+  if (!text) return [];
+  const out = [];
+  let buf = "";
+  const chars = [...text];
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    if (ch === "\n") {
+      if (buf.trim()) out.push(buf.trim());
+      buf = "";
+      continue;
+    }
+    buf += ch;
+    const period = ch === "." && !/\d/.test(chars[i - 1] || "") && !/\d/.test(chars[i + 1] || "");
+    if ("。！？!?…".includes(ch) || period) {
+      // Keep the whole ending on one slip, including nested closing quotes.
+      while (i + 1 < chars.length) {
+        const next = chars[i + 1];
+        const trailingDot = next === "." && !/\d/.test(chars[i + 2] || "");
+        if (!"。！？!?…”’」』）》】)]".includes(next) && !trailingDot) break;
+        buf += chars[++i];
+      }
+      if (buf.trim()) out.push(buf.trim());
+      buf = "";
+    }
+  }
+  if (buf.trim()) out.push(buf.trim());
+  return out;
+}
+
+function kept() {
+  return items.filter((item) => item.keep);
+}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ text: source.value, items }));
+  } catch {
+    /* private mode */
+  }
+}
+
+function showComposer() {
+  composer.hidden = false;
+  desk.hidden = true;
+  status.textContent = "";
+}
+
+function showDesk() {
+  composer.hidden = true;
+  desk.hidden = false;
+  render();
+}
+
+function render() {
+  slips.replaceChildren();
+  items.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.className = item.keep ? "slip" : "slip aside";
+    const p = document.createElement("p");
+    p.textContent = item.text;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiet";
+    button.dataset.index = String(index);
+    button.textContent = item.keep ? "放下" : "留下";
+    li.append(p, button);
+    slips.append(li);
+  });
+  const keepCount = kept().length;
+  count.textContent = `${items.length} 句，留下 ${keepCount} 句`;
+  copyButton.disabled = keepCount === 0;
+  copyButton.textContent = keepCount === 0 ? "还没有留下" : "复制留下的";
+}
+
+function splitCurrent() {
+  const next = sentences(source.value);
+  if (!next.length) {
+    formError.textContent = "先贴上一段话。";
+    source.focus();
+    return;
+  }
+  items = next.map((text) => {
+    const previous = items.find((item) => item.text === text);
+    return { text, keep: previous ? previous.keep : true };
+  });
+  formError.textContent = "";
+  status.textContent = "";
+  persist();
+  showDesk();
+}
+
+composer.addEventListener("submit", (event) => {
+  event.preventDefault();
+  splitCurrent();
+});
+
+source.addEventListener("input", () => {
+  formError.textContent = "";
+  persist();
+});
+
+document.querySelector("#example").addEventListener("click", () => {
+  source.value = exampleText;
+  items = [];
+  splitCurrent();
+});
+
+document.querySelector("#edit").addEventListener("click", () => {
+  showComposer();
+  source.focus();
+});
+
+slips.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-index]");
+  if (!button) return;
+  const item = items[Number(button.dataset.index)];
+  if (!item) return;
+  item.keep = !item.keep;
+  status.textContent = "";
+  persist();
+  render();
+});
+
+copyButton.addEventListener("click", async () => {
+  const text = kept().map((item) => item.text).join("\n");
+  if (!text) return;
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    ok = true;
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    document.body.append(helper);
+    helper.select();
+    ok = document.execCommand("copy");
+    helper.remove();
+  }
+  status.textContent = ok ? `已复制 ${kept().length} 句` : "没有复制成。";
+});
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+  if (saved && typeof saved.text === "string") source.value = saved.text;
+  if (saved && Array.isArray(saved.items)) {
+    items = saved.items.filter((item) => item && typeof item.text === "string").map((item) => ({
+      text: item.text,
+      keep: item.keep !== false,
+    }));
+  }
+} catch {
+  items = [];
+}
+
+if (items.length) showDesk();
+</script>
+</body>
+</html>
