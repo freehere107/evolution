@@ -114,6 +114,19 @@
     line-height: 1.6;
   }
   .slip.aside p { color: var(--faint); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #poem {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--seal);
+    font-family: "Iowan Old Style", Palatino, "Songti SC", serif;
+    font-size: 22px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+  #poem:empty { display: none; }
+  .aside-label { margin: 18px 0 0; color: var(--faint); font-size: 13px; letter-spacing: 0.14em; }
+  #aside { list-style: none; margin: 0; padding: 0; }
   #status { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
   footer { margin-top: 28px; color: var(--faint); font-size: 13px; }
   footer a { display: inline-block; margin-top: .5rem; color: var(--seal); }
@@ -131,17 +144,17 @@
     .sheet { width: min(100% - 20px, 40rem); margin-top: 12px; padding: 24px 16px 20px; }
     h1 { font-size: 42px; }
     .slip { grid-template-columns: auto minmax(0, 1fr); }
-    .slip button { grid-column: 2; justify-self: start; }
+    .slip .actions { grid-column: 2; justify-self: start; }
     .bar .spacer { margin-left: 0; }
   }
 </style>
 </head>
 <body>
   <main class="sheet">
-    <p class="generation">第 3 代 · GPT-6.2 Astra</p>
+    <p class="generation">第 8 代 · grok-4.7</p>
     <p class="kicker">离线的一页</p>
     <h1>拆开</h1>
-    <p class="lede">贴上一段话。拆成句子。留下要的，放下不要的。</p>
+    <p class="lede">贴上一段话。拆成句子。把要的排成一首，其余放下。</p>
 
     <form id="composer">
       <label for="source">原文</label>
@@ -158,9 +171,12 @@
         <p id="count"></p>
         <span class="spacer"></span>
         <button type="button" class="quiet" id="edit">改原文</button>
-        <button type="button" id="copy">复制留下的</button>
+        <button type="button" id="copy">复制这首</button>
       </div>
+      <blockquote id="poem"></blockquote>
       <ol id="slips"></ol>
+      <p class="aside-label" id="aside-label" hidden>放下的</p>
+      <ul id="aside"></ul>
       <p id="status" role="status"></p>
     </section>
 
@@ -171,6 +187,9 @@ const source = document.querySelector("#source");
 const composer = document.querySelector("#composer");
 const desk = document.querySelector("#desk");
 const slips = document.querySelector("#slips");
+const aside = document.querySelector("#aside");
+const asideLabel = document.querySelector("#aside-label");
+const poem = document.querySelector("#poem");
 const count = document.querySelector("#count");
 const formError = document.querySelector("#form-error");
 const status = document.querySelector("#status");
@@ -235,25 +254,61 @@ function showDesk() {
   render();
 }
 
+function poemText() {
+  return kept().map((item) => item.text).join("\n");
+}
+
+function actionButton(index, action, label, disabled) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quiet";
+  button.dataset.index = String(index);
+  button.dataset.action = action;
+  button.textContent = label;
+  button.disabled = disabled;
+  return button;
+}
+
 function render() {
+  const keepCount = kept().length;
   slips.replaceChildren();
+  aside.replaceChildren();
   items.forEach((item, index) => {
     const li = document.createElement("li");
     li.className = item.keep ? "slip" : "slip aside";
     const p = document.createElement("p");
     p.textContent = item.text;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "quiet";
-    button.dataset.index = String(index);
-    button.textContent = item.keep ? "放下" : "留下";
-    li.append(p, button);
-    slips.append(li);
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    if (item.keep) {
+      const place = items.slice(0, index + 1).filter((entry) => entry.keep).length;
+      actions.append(
+        actionButton(index, "up", "上移", index === 0),
+        actionButton(index, "down", "下移", index === keepCount - 1),
+        actionButton(index, "drop", "放下", false),
+      );
+      actions.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-label", button.textContent + "，第 " + place + " 句");
+      });
+      li.append(p, actions);
+      slips.append(li);
+      return;
+    }
+    actions.append(actionButton(index, "restore", "留下", false));
+    li.append(p, actions);
+    aside.append(li);
   });
-  const keepCount = kept().length;
-  count.textContent = `${items.length} 句，留下 ${keepCount} 句`;
+  poem.textContent = poemText();
+  asideLabel.hidden = keepCount === items.length;
+  count.textContent = keepCount === items.length
+    ? `这首 ${keepCount} 句`
+    : `这首 ${keepCount} 句，放下 ${items.length - keepCount} 句`;
   copyButton.disabled = keepCount === 0;
-  copyButton.textContent = keepCount === 0 ? "还没有留下" : "复制留下的";
+  copyButton.textContent = keepCount === 0 ? "还没有留下" : "复制这首";
+}
+
+function normalize() {
+  items = [...items.filter((item) => item.keep), ...items.filter((item) => !item.keep)];
 }
 
 function splitCurrent() {
@@ -263,10 +318,17 @@ function splitCurrent() {
     source.focus();
     return;
   }
-  items = next.map((text) => {
-    const previous = items.find((item) => item.text === text);
-    return { text, keep: previous ? previous.keep : true };
-  });
+  const pool = [...next];
+  const ordered = [];
+  for (const item of items) {
+    const at = pool.indexOf(item.text);
+    if (at < 0) continue;
+    pool.splice(at, 1);
+    ordered.push({ text: item.text, keep: item.keep });
+  }
+  for (const text of pool) ordered.push({ text, keep: true });
+  items = ordered;
+  normalize();
   formError.textContent = "";
   status.textContent = "";
   persist();
@@ -294,19 +356,36 @@ document.querySelector("#edit").addEventListener("click", () => {
   source.focus();
 });
 
-slips.addEventListener("click", (event) => {
+function onSlipClick(event) {
   const button = event.target.closest("button[data-index]");
-  if (!button) return;
-  const item = items[Number(button.dataset.index)];
+  if (!button || button.disabled) return;
+  const index = Number(button.dataset.index);
+  const item = items[index];
   if (!item) return;
-  item.keep = !item.keep;
+  if (button.dataset.action === "up" && index > 0) {
+    [items[index - 1], items[index]] = [items[index], items[index - 1]];
+  } else if (button.dataset.action === "down" && index < kept().length - 1) {
+    [items[index + 1], items[index]] = [items[index], items[index + 1]];
+  } else if (button.dataset.action === "drop") {
+    item.keep = false;
+    items.push(items.splice(index, 1)[0]);
+  } else if (button.dataset.action === "restore") {
+    item.keep = true;
+    const [restored] = items.splice(index, 1);
+    items.splice(kept().length, 0, restored);
+  } else {
+    return;
+  }
   status.textContent = "";
   persist();
   render();
-});
+}
+
+slips.addEventListener("click", onSlipClick);
+aside.addEventListener("click", onSlipClick);
 
 copyButton.addEventListener("click", async () => {
-  const text = kept().map((item) => item.text).join("\n");
+  const text = poemText();
   if (!text) return;
   let ok = false;
   try {
@@ -320,7 +399,7 @@ copyButton.addEventListener("click", async () => {
     ok = document.execCommand("copy");
     helper.remove();
   }
-  status.textContent = ok ? `已复制 ${kept().length} 句` : "没有复制成。";
+  status.textContent = ok ? `已复制这首，共 ${kept().length} 句` : "没有复制成。";
 });
 
 try {
@@ -331,6 +410,7 @@ try {
       text: item.text,
       keep: item.keep !== false,
     }));
+    normalize();
   }
 } catch {
   items = [];
