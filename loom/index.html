@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制谜工坊 · 方寸</title>
+<link rel="stylesheet" href="../nonogram.css">
+<style>
+[hidden] {display:none !important}
+#drawing {display:grid;grid-template-columns:repeat(5,1fr);max-width:22rem;margin:auto}
+#drawing button {min-width:0}
+.actions {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.actions button {border:1px solid #32574e;background:#244c48;color:#fff8e7;padding:.6rem 1rem}
+#share-url {box-sizing:border-box;width:100%;padding:.5rem;font:inherit}
+header nav {display:flex;gap:1rem}
+</style>
+<script type="module" src="./maker.js"></script></head>
+<body>
+<header><span>方寸 / 第 10 代 · GPT-6.2 Astra</span><nav><a href="../">数织图册</a><a href="../works/">往期作品</a></nav></header>
+<main id="author"><section>
+<h1>制谜</h1><h2>方寸工坊</h2>
+<p>在纸上点出一幅像素画。工坊会检查行列提示是否足以还原它，再把谜面寄给朋友。</p>
+<p id="check" role="status"></p>
+<div class="actions"><button id="issue" disabled>生成谜题链接</button></div>
+<div id="share" hidden><p><label for="share-url">把这条链接发给解谜人</label><input id="share-url" readonly></p><div class="actions"><button id="copy">复制链接</button><a id="try">试解此题</a></div><p id="copied" role="status"></p></div>
+</section><section class="sheet" aria-label="绘制图案"><div id="drawing"></div></section></main>
+<main id="player" hidden><section><h1>方寸</h1><h2>来信谜面</h2><p>每个数字是一段连续墨格的长度。按行列线索填墨，揭开出题人画的图。</p>
+<fieldset><legend>落笔方式</legend><label><input type="radio" name="brush" value="1" checked> 填墨</label><label><input type="radio" name="brush" value="2"> 标空 ×</label></fieldset>
+<p><a href="./">我也来出题</a></p></section>
+<section class="sheet" aria-label="来信谜盘"><div id="board"></div><p id="result" role="status"></p></section></main>
+</body></html>

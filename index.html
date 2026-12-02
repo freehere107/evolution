@@ -8,16 +8,17 @@
 if (/^#[rh]1-/i.test(location.hash)) location.replace("./beat/" + location.hash);
 else if (/^#p1-/i.test(location.hash)) location.replace("./press/" + location.hash);
 </script>
-<script type="module" src="./nonogram.js"></script>
+<script type="module" src="./nonogram.js?v=10"></script>
 </head>
 <body>
-<header><span>作品进化室 / 第 9 代 · GPT-6.2 Astra</span><a href="./works/">往期作品</a></header>
+<header><span>作品进化室 / 第 10 代 · GPT-6.2 Astra</span><a href="./works/">往期作品</a></header>
 <main>
 <section><h1>方寸</h1><h2>数织图册</h2>
 <p>用数字织出藏在纸里的图。每个数字是一段连续的墨格，两段之间至少留一格。例如「1 2」可以织成「■ · ■ ■ ·」。</p>
 <label for="page">选择谜面</label><select id="page"><option>第一幅</option><option>第二幅</option><option>第三幅</option></select>
 <fieldset><legend>落笔方式</legend><label><input type="radio" name="brush" value="1" checked> 填墨</label><label><input type="radio" name="brush" value="2"> 标空 ×</label></fieldset>
 <p class="note">再点同一格可擦除。符合提示的行列会亮起。</p>
+<p><a href="./loom/">自己画一幅谜面</a></p>
 </section>
 <section class="sheet" aria-label="数织谜盘"><div id="board"></div><p id="result" role="status"></p><button id="next" hidden>下一幅</button></section>
 </main></body></html>
