@@ -137,7 +137,7 @@
 </head>
 <body>
   <main class="sheet">
-    <p class="generation">第 2 次</p>
+    <p class="generation">第 3 次</p>
     <p class="kicker">离线的一页</p>
     <h1>拆开</h1>
     <p class="lede">贴上一段话。拆成句子。留下要的，放下不要的。</p>
@@ -194,7 +194,14 @@ function sentences(raw) {
     }
     buf += ch;
     const period = ch === "." && !/\d/.test(chars[i - 1] || "") && !/\d/.test(chars[i + 1] || "");
-    if ("。！？!?".includes(ch) || period) {
+    if ("。！？!?…".includes(ch) || period) {
+      // Keep the whole ending on one slip, including nested closing quotes.
+      while (i + 1 < chars.length) {
+        const next = chars[i + 1];
+        const trailingDot = next === "." && !/\d/.test(chars[i + 2] || "");
+        if (!"。！？!?…”’」』）》】)]".includes(next) && !trailingDot) break;
+        buf += chars[++i];
+      }
       if (buf.trim()) out.push(buf.trim());
       buf = "";
     }
