@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日影 · 照片暗房</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./darkroom.js"></script>
+  <style>
+    input[type=file]{max-width:100%;font:inherit}
+    input::file-selector-button{padding:.55rem .8rem;background:#1b4852;color:white;border:0;border-radius:3px;font:inherit;cursor:pointer}
+    .empty{display:grid;place-items:center;aspect-ratio:4/5;border:1px dashed #829e96;background:#edf0e5;color:#425e58}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <header><span>日影 / 第 14 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+  <main>
+    <section class="tools">
+      <h1>暗房</h1><p class="subtitle">照片蓝晒</p>
+      <p>从相册选一张照片，观察明暗怎样落在蓝纸上。照片只在当前浏览器处理。</p>
+      <label for="photo">选择照片</label>
+      <input id="photo" type="file" accept="image/*">
+      <fieldset id="controls" disabled><legend>冲印设置</legend>
+        <button id="positive" aria-pressed="true">正片</button>
+        <button id="negative" aria-pressed="false">负片</button>
+        <label for="exposure" style="margin-top:.8rem">曝光补偿 <output for="exposure">0 EV</output></label>
+        <input type="range" id="exposure" min="-2" max="2" step="0.25" value="0">
+        <div class="actions"><button id="save-photo" class="primary">下载蓝晒 PNG</button></div>
+      </fieldset>
+      <p id="status" role="status"></p>
+      <a href="./">回到标本台</a>
+    </section>
+    <figure>
+      <div class="empty">待装入照片</div>
+      <canvas class="done" width="800" height="1000" hidden aria-label="蓝晒照片预览"></canvas>
+      <figcaption><span>蓝晒相纸</span><span>800 × 1000</span></figcaption>
+    </figure>
+  </main>
+</body></html>
