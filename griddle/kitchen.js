@@ -1,13 +1,14 @@
-const recipes = [
-  {name:"蜂蜜吐司", kind:"toast", front:1, back:1, due:3},
-  {name:"玉米松饼", kind:"cake", front:2, back:1, due:4},
-  {name:"香草薯饼", kind:"potato", front:2, back:2, due:7},
-];
-const shades = ["#f6d99b", "#ebb15e", "#cd8245", "#8e502f", "#51372d"];
-function clock(minute) {
-  const hours = (7 + Math.floor(minute / 60)) % 24;
-  return [hours, minute % 60].map(value => String(value).padStart(2, "0")).join(":");
+import {clock, decodeMenu, foods, scheduleMenu, shifts} from "./menus.js";
+
+const menuCode = new URL(location.href).searchParams.get("menu");
+const menu = decodeMenu(menuCode);
+const recipes = menu ? scheduleMenu(menu) : foods.slice(0, 3).map((food, index) => ({...food, due:[3,4,7][index]}));
+if (menu) {
+  document.querySelector("#shift").textContent = "定制菜单 · " + shifts[menu.pace];
+  document.querySelector("#design").href = "./menu.html?menu=" + menuCode;
+  document.querySelector("#design").textContent = "改这份菜单";
 }
+const shades = ["#f6d99b", "#ebb15e", "#cd8245", "#8e502f", "#51372d"];
 const byId = id => document.getElementById(id);
 let minute, orders, pans, selected;
 

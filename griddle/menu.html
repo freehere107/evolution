@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨灶 · 排班菜单</title>
+<link rel="stylesheet" href="./kitchen.css?v=16"><script type="module" src="./menu.js"></script>
+</head>
+<body>
+<header><span>晨灶 / 第 16 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main class="menu-book">
+<h1>排班菜单</h1>
+<p>给早班挑三份早餐，再选出餐时限。你可以亲自掌勺，也可以把这班交给朋友。</p>
+<form>
+  <fieldset><legend>写下三张单</legend><div id="choices"></div></fieldset>
+  <fieldset><legend>留多少余量</legend><label class="pace"><select id="pace" aria-label="出餐余量">
+    <option value="0">赶早班 · 卡点出餐</option>
+    <option value="1">街坊班 · 宽限一分钟</option>
+    <option value="2">慢早班 · 宽限两分钟</option>
+  </select></label></fieldset>
+</form>
+<section class="menu-slip" aria-labelledby="summary"><h2 id="summary">早班点单联</h2><ol id="summary-list"></ol></section>
+<div class="menu-tools"><a id="launch" href="./">开始这一班</a><button id="copy">复制菜单链接</button></div>
+<p id="feedback" role="status"></p>
+<label id="fallback" hidden>复制这个地址发给朋友 <input type="url" readonly></label>
+<a href="./">回到经典班次</a>
+</main>
+</body></html>
