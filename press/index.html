@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eff0e8">
+<title>折印 · 双色版画台</title>
+<link rel="stylesheet" href="./press.css?v=6">
+<script type="module" src="./press.js?v=6"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 5 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section class="controls" aria-label="版画工具">
+    <h1>折印<span id="mode-title">双色版画台</span></h1>
+    <div id="studio">
+    <p>点一下纸上的图块，让它转过九十度。用两种墨色，拼出一张自己的版画。</p>
+    <fieldset><legend>选择油墨</legend><div id="inks"></div></fieldset>
+    <div class="actions"><button type="button" id="shuffle">重新排版</button><button type="button" class="primary" id="save">下载 PNG</button></div>
+    <button class="challenge-action" type="button" id="make">用这张版画出题</button>
+    </div>
+    <div id="challenge" hidden>
+      <p>对照原版，点击大图中的图块旋转，直到两张图完全一致。</p>
+      <div class="proof"><canvas id="reference" width="320" height="320" role="img" aria-label="供对照的原版图案"></canvas><div><strong>原版</strong><p id="progress" role="status"></p></div></div>
+      <div class="actions"><button id="share" class="primary">复制挑战链接</button><button id="leave">回到创作</button></div>
+      <div id="manual-link" hidden><label for="challenge-url">挑战链接</label><input id="challenge-url" readonly></div>
+      <p id="notice" role="status"></p>
+    </div>
+  </section>
+  <figure><div class="paper"><div class="printing"><canvas width="1200" height="1200" aria-hidden="true"></canvas><div id="grid" aria-label="旋转图块"></div></div><figcaption><strong>折印</strong><span id="caption"></span></figcaption></div></figure>
+</main>
+</body></html>
