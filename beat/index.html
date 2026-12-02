@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="自己排一小节节奏，或听三遍藏起来的拍子再点出来。复制链接，别人打开就是同一段。">
+<meta name="theme-color" content="#16130f">
+<title>拍子 · 作品进化室</title>
+<link rel="stylesheet" href="./beat.css?v=7">
+<script>
+if (/^#p1-[0-2][0-9a-f]{16}$/.test(location.hash)) {
+  location.replace("../press/" + location.hash);
+}
+</script>
+</head>
+<body>
+<header>
+  <span>作品进化室 / 第 7 代 · grok-4.7</span>
+  <a href="../works/">往期作品</a>
+</header>
+<main>
+  <h1>拍子<span id="mode-title">一小节循环</span></h1>
+  <p class="lede">自己排一段循环，或听三遍藏起来的节奏，再把它点出来。对上之后把链接发给别人，他们听到的是同一段。</p>
+  <div class="transport">
+    <button type="button" id="play" class="primary" aria-pressed="false">播放</button>
+    <button type="button" id="dictate">听一小节</button>
+    <button type="button" id="grade" hidden>对一下</button>
+    <button type="button" id="clear">清空</button>
+    <label for="tempo">速度</label>
+    <input id="tempo" type="range" min="60" max="180" value="108">
+    <span id="bpm">108</span>
+    <button type="button" id="share">复制链接</button>
+  </div>
+  <p id="notice" role="status"></p>
+  <div id="manual" hidden>
+    <label for="link">节奏链接</label>
+    <input id="link" readonly>
+  </div>
+  <div id="rack" role="group" aria-label="四件乐器，各八拍"></div>
+  <p id="beat" class="sr" role="status"></p>
+</main>
+<script type="module" src="./beat.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+:root{color-scheme:light;font-family:Inter,"PingFang SC",sans-serif;color:#233c3a;background:#e2eee4}
+*{box-sizing:border-box}body{margin:0}header,main{width:min(92%,960px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.9rem;padding:1.4rem 0;border-bottom:1px solid #819c87}a{color:inherit}
+main{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(2rem,7vw,6rem) 0}
+h1{font:700 clamp(4rem,8vw,6rem)/1.1 "Songti SC",serif;letter-spacing:.05em;margin:0}h2{font-size:1.1rem;letter-spacing:.2em;margin:.6rem 0 1.5rem}p{line-height:1.8}
+button,select{font:inherit;color:inherit;cursor:pointer}select,#next{padding:.45rem .7rem;background:#fffbeb;border:1px solid #617c70;border-radius:3px}select{margin-left:.5rem}
+fieldset{margin:1.2rem 0 .4rem;padding:0;border:0}legend{margin-bottom:.4rem}fieldset label{margin-right:1.3rem}.note{font-size:.9rem}
+.sheet{padding:clamp(1rem,3vw,2.2rem);background:#fff8e7;border:1px solid #b9c9b4;box-shadow:5px 6px 0 #becdbd;text-align:center}
+#board{display:grid;grid-template-columns:1.15fr repeat(5,1fr);align-items:stretch;max-width:28rem;margin:auto}
+.cell{border:1px solid #acbaa6;background:#f6f0db;aspect-ratio:1;padding:0;font-weight:bold;font-size:1.5rem}.cell[data-state="1"]{background:#244c48}.cell[data-state="2"]{color:#6c766b}
+.clue{display:flex;align-items:center;justify-content:center;white-space:pre;text-align:center;color:#615f51;font:bold 1rem/1.25 monospace;padding:.4rem .1rem}.clue.done{background:#d5e7cf;color:#1d4d3f}.cell:focus-visible{position:relative;outline:3px solid #d56d35;outline-offset:-4px}
+#result{margin:1rem 0 .2rem;min-height:1.8em}
+@media(max-width:650px){main{grid-template-columns:1fr;padding:1.5rem 0;gap:1.2rem}h1{font-size:3.4rem}h2{margin:.3rem 0 .8rem}.note{margin-bottom:0}}

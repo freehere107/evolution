@@ -413,7 +413,7 @@ document.querySelector("#share").addEventListener("click", async () => {
 });
 
 if (pressHash.test(location.hash)) {
-  location.replace("./press/" + location.hash);
+  location.replace("../press/" + location.hash);
 } else {
   const hash = location.hash.toLowerCase();
   if (!decodeListen(hash) && !decodeCompose(hash)) tempo = 108;
