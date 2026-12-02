@@ -1,3 +1,5 @@
+import { drawPostcard } from "./postcard.js";
+
 const stations = [
   ["邮局",10,51], ["井台",27,15], ["榕树",44,48], ["石桥",29,79],
   ["灯塔",67,13], ["盐仓",68,78], ["船坞",91,48]
@@ -17,7 +19,27 @@ const report = document.querySelector("#report");
 const exits = document.querySelector("#exits");
 const shiftInput = document.querySelector("#shift");
 const again = document.querySelector("#again");
-let place, remaining, waiting, message;
+let place, remaining, waiting, message, journey;
+const postcard = document.querySelector("#postcard");
+const dedication = document.querySelector("#dedication");
+const souvenir = document.querySelector("#souvenir");
+
+function refreshPostcard() {
+  const shift = shifts[shiftInput.selectedIndex];
+  drawPostcard(souvenir, {
+    stations, roads, journey, stops: shift.stops,
+    shift: shiftInput.selectedOptions[0].textContent,
+    cost: shift.budget - remaining, note: dedication.value.trim()
+  });
+}
+
+dedication.oninput = refreshPostcard;
+document.querySelector("#download-card").onclick = () => {
+  const download = document.createElement("a");
+  download.download = "夜邮-" + shiftInput.selectedOptions[0].textContent + "-邮路明信片.png";
+  download.href = souvenir.toDataURL("image/png");
+  download.click();
+};
 
 const canvas = document.querySelector("#routes");
 const ctx = canvas.getContext("2d");
@@ -38,6 +60,8 @@ stations.forEach(([name,x,y]) => {
 
 function start() {
   const shift=shifts[shiftInput.selectedIndex];
+  journey = [0];
+  dedication.value = "";
   place=0; remaining=shift.budget; waiting=new Set(shift.stops);
   message="邮车从邮局出发。";
   render();
@@ -58,6 +82,8 @@ function render() {
   document.querySelector("#time").textContent=remaining;
   const finished=waiting.size===0 && place===0;
   again.hidden=!finished;
+  postcard.hidden = !finished;
+  if (finished) refreshPostcard();
   exits.replaceChildren();
   let canMove=false;
   if (!finished) for (const [a,b,cost] of roads) {
@@ -69,6 +95,7 @@ function render() {
     if(!choice.disabled) canMove=true;
     choice.onclick=() => {
       place=next; remaining-=cost;
+      journey.push(next);
       const delivered=waiting.delete(place);
       message="抵达"+stations[place][0]+(delivered?"，信件已投递。":"。");
       if(!waiting.size && place!==0) message+="信已送完，请返回邮局。";

@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>夜邮 · 岛上邮路</title><link rel="stylesheet" href="./style.css"><script type="module" src="./game.js"></script>
+<title>夜邮 · 岛上邮路</title><link rel="stylesheet" href="./style.css?v=12"><script type="module" src="./game.js?v=12"></script>
 </head>
 <body>
-<header><span>作品进化室 / 第 11 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<header><span>作品进化室 / 第 12 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
 <main>
 <section class="manifest"><h1>夜邮</h1><p class="intro">天亮前，把信送到岛上亮着灯的站点，再把邮车开回邮局。</p>
 <label for="shift">选择班次</label><select id="shift"><option>晚风班</option><option>海雾班</option><option>晨星班</option></select>
@@ -15,5 +15,12 @@
 <section class="console"><h2>岛上邮路</h2><p class="hint">沿实线行车。线上的数字是耗时，点击下方站名发车。</p>
 <div class="map"><canvas id="routes" width="660" height="400" aria-hidden="true"></canvas><div id="stations" aria-hidden="true"></div></div>
 <p id="report" role="status"></p><div id="exits" aria-label="下一站"></div><button id="again" hidden>下一班</button>
-</section></main>
+<section id="postcard" hidden aria-labelledby="card-title">
+<h2 id="card-title">邮路明信片</h2>
+<p>这趟邮车走过的路线已盖印。写下寄语，把明信片带走。</p>
+<label for="dedication">卡片寄语</label>
+<input id="dedication" type="text" maxlength="40" placeholder="今晚的海风，寄给你。" autocomplete="off">
+<canvas id="souvenir" width="1200" height="760" aria-label="包含本班行程与寄语的明信片预览" role="img"></canvas>
+<button id="download-card" type="button">下载明信片 PNG</button>
+</section></section></main>
 </body></html>
