@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日影 · 蓝晒标本台</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./studio.js"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 13 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section class="tools">
+    <h1>日影</h1><p class="subtitle">蓝晒标本台</p>
+    <div id="arrange">
+      <p>选一枝植物，把它放在感光纸上。显影后，枝叶挡住的地方会留下浅色的轮廓。</p>
+      <fieldset><legend>标本</legend>
+        <button type="button" data-kind="fern" aria-pressed="true">蕨叶</button>
+        <button type="button" data-kind="willow" aria-pressed="false">柳枝</button>
+        <button type="button" data-kind="flower" aria-pressed="false">野花</button>
+      </fieldset>
+      <label for="angle">摆放角度 <output id="degrees" for="angle">0°</output></label>
+      <input type="range" id="angle" min="-180" max="180" step="15" value="0">
+      <p class="hint" id="instructions">点击纸面放置。也可聚焦纸面，用方向键移动光标，按回车放置。</p>
+      <div class="actions"><button id="undo" type="button">撤回一枝</button><button id="expose" class="primary" type="button">曝光显影</button></div>
+    </div>
+    <div id="printed" hidden>
+      <p>蓝晒已显影。你可以收藏这张印相，也可以回到台面继续摆放。</p>
+      <div class="actions"><button id="resume" type="button">继续摆放</button><button id="save" type="button" class="primary">下载蓝晒 PNG</button></div>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <figure>
+    <div class="board"><canvas id="paper" width="800" height="1000" tabindex="0" aria-label="标本摆放纸面" aria-describedby="instructions"></canvas><span id="cursor" hidden aria-hidden="true"></span></div>
+    <figcaption><span id="sheet">感光纸</span><span>800 × 1000</span></figcaption>
+  </figure>
+</main>
+</body></html>

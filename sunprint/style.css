@@ -1,0 +1,16 @@
+:root{color-scheme:light;color:#153d42;background:#e8eee5;font:100%/1.6 "DM Sans","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px 0;border-bottom:1px solid #99b0a7;font-size:.88rem}
+a{color:inherit;text-underline-offset:.2em}main{display:grid;grid-template-columns:1fr minmax(220px,1.08fr);gap:clamp(2rem,7vw,5rem);align-items:center;padding:2.5rem 0}
+h1{font:600 clamp(3.8rem,7vw,6rem)/1.1 "Songti SC",serif;margin:0}.subtitle{font-weight:650;letter-spacing:.2em;margin:.5rem 0 1.5rem}
+fieldset{margin:1.5rem 0 1rem;padding:0;border:0}legend,label{display:block;font-weight:600;margin-bottom:.45rem}
+button{cursor:pointer;min-height:42px;padding:.45rem .9rem;color:#193c40;background:#f5f7ef;border:1px solid #829e96;border-radius:3px;font:inherit}
+button[aria-pressed=true],.primary{background:#1b4852;color:white}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #a04424;outline-offset:3px}
+input[type=range]{width:min(100%,19rem);accent-color:#1b4852}output{font-weight:400;display:inline-block;margin-left:.35rem}
+.hint,#status,figcaption{font-size:.9rem;color:#415e56}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+figure{margin:0;padding:clamp(14px,2.4vw,28px);background:#d1ddd0}.board{position:relative}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;box-shadow:0 2px 9px #243c3829}canvas.done{cursor:default}
+#cursor{position:absolute;pointer-events:none;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white;box-shadow:0 0 0 2px #183b36}
+figcaption{display:flex;justify-content:space-between;margin-top:.7rem}#status{min-height:1.5em}
+@media(max-width:650px){main{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;padding:1.2rem 0}h1{font-size:3.5rem}.subtitle{margin:.2rem 0 .7rem}fieldset{margin:.7rem 0}.tools p{margin:.55rem 0}figure{max-width:470px;width:100%;align-self:center}}
