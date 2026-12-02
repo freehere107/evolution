@@ -1,0 +1,16 @@
+#filters {border:0;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:1.2rem 0}
+#filters legend {padding:0;margin-bottom:.5rem;color:#bed0d1}
+#filters label {margin:0;padding:.45rem .7rem;border:1px solid #637783;border-radius:.3rem;cursor:pointer}
+#filters label:has(:checked) {background:#344a5a;color:white}
+#filters input {accent-color:#ffd299}
+#mirrors>span,#mirrors>button {display:grid;place-items:center;line-height:1;align-self:center;justify-self:center}
+#mirrors .optic {width:50%;aspect-ratio:1;font-size:clamp(1rem,4vw,2.3rem);color:#0d202b;font-weight:700}
+.optic.warm {background:#ffbe6c;border-radius:50%}
+.optic.cold {background:#8ddaf5;border-radius:8%}
+#mirrors .receiver {background:#132733;border:4px double;box-sizing:border-box}
+#mirrors .receiver.warm {border-color:#ffbe6c}
+#mirrors .receiver.cold {border-color:#8ddaf5}
+#mirrors .receiver.lit::after {content:"✓";color:#fff;font-size:.9em}
+#mirrors .mirror {width:100%;height:100%;min-height:0}
+.mirror::after {content:"";width:75%;height:5px;border-radius:.2rem;background:#e1eef5;box-shadow:0 1px 2px #062036;transform:rotate(45deg)}
+.mirror.up::after {transform:rotate(-45deg)}
