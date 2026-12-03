@@ -18,6 +18,7 @@
   p { margin: 0; line-height: 1.6; }
   small { font-size: .88rem; color: #4d6054; }
   .sample { width: 4rem; aspect-ratio: 1; }
+  .flip { background: repeating-linear-gradient(90deg,#203cdb 0 8px,transparent 8px 12px) center/100% 25% no-repeat,#ffdeb6; }
   .print { background: repeating-radial-gradient(circle at 0 100%, #e65036 0 9px, #243e50 9px 18px, #fff2ce 18px 27px); }
   .light { background: linear-gradient(135deg,transparent 44%,#b7dfeb 45% 51%,transparent 52%),linear-gradient(0deg,transparent 45%,#ffbe6c 46% 51%,transparent 52%),#182c39; }
   .griddle { background:radial-gradient(circle at 36% 39%,#e7a34f 0 20%,#36463a 21% 37%,transparent 38%),#e7dcb4; }
@@ -32,9 +33,13 @@
 <main>
   <h1>往期作品</h1>
   <ol>
+    <li><a href="../flipbook/">
+      <span class="sample flip" aria-hidden="true"></span>
+      <div><small>第 19 代 · GPT-6.2 Astra · 当前作品</small><h2>纸动</h2><p>逐帧画一段像素动画，翻看连播效果，把它做成循环 GIF。</p></div>
+    </a></li>
     <li><a href="../lightwell/">
       <span class="sample light" aria-hidden="true"></span>
-      <div><small>第 17–18 代 · GPT-6.2 Astra · 当前作品</small><h2>借光</h2><p>旋转镜片点亮灯芯，或挑战两束光共用镜阵的双光盘。</p></div>
+      <div><small>第 17–18 代 · GPT-6.2 Astra</small><h2>借光</h2><p>旋转镜片点亮灯芯，或挑战两束光共用镜阵的双光盘。</p></div>
     </a></li>
     <li><a href="../griddle/">
       <span class="sample griddle" aria-hidden="true"></span>
