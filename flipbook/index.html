@@ -4,20 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff7ed">
 <title>纸动 · 像素翻页本</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./studio.js"></script>
+<link rel="stylesheet" href="./style.css?v=20"><script type="module" src="./studio.js?v=20"></script>
 </head>
 <body>
-<header><span>作品进化室 / 第 19 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<header><span>作品进化室 / 第 20 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
 <main>
 <section class="controls" aria-label="动画工具">
   <h1>纸动</h1><h2>像素翻页本</h2>
-  <p>在格子上点画或拖动画线。复制一帧，挪动几笔，再按播放，看它动起来。</p>
+  <p id="intro">在格子上画一帧，复制后改几笔，再按播放。想和朋友合画，就把接画链接发给对方。</p>
   <fieldset><legend>画笔</legend>
     <button type="button" id="pen" aria-pressed="true">画墨</button><button type="button" id="eraser" aria-pressed="false">擦除</button>
   </fieldset>
   <label for="speed">翻页速度</label>
   <select id="speed"><option value="50">每秒 2 帧</option><option selected value="25">每秒 4 帧</option><option value="10">每秒 10 帧</option></select>
   <div class="actions"><button id="play" aria-pressed="false">播放</button><button id="save" class="primary">下载 GIF</button></div>
+  <div class="relay">
+    <button id="share">复制接画链接</button>
+    <small>链接包含这一刻的画稿和速度。改完可以再发一份。</small>
+    <div id="manual" hidden><label for="address">接画链接</label><input id="address" readonly></div>
+  </div>
   <p class="note" id="notice" role="status"></p>
 </section>
 <section class="desk" aria-label="动画画稿">

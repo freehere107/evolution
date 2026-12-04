@@ -31,3 +31,7 @@ button:disabled{opacity:.48;cursor:default}
 #strip canvas{display:block;width:100%;image-rendering:pixelated}
 .frame-tools button{font-size:.92rem}
 @media(max-width:680px){main{grid-template-columns:1fr;gap:1.4rem}.controls h1,.controls h2{display:inline}.controls h2{margin-left:1rem;font-size:1.1rem}.controls h1{font-size:3.4rem}.controls p{margin:.6rem 0}.controls fieldset{margin-bottom:.5rem}.actions{margin-top:.65rem}.desk{width:min(100%,27rem);margin:auto}}
+.relay { margin-top: 1.25rem; border-top: 1px solid #b8b6bc; padding-top: 1rem; }
+.relay small { display: block; margin-top: .4rem; font-size: .875rem; line-height: 1.6; }
+#manual { margin-top: .75rem; }
+#address { display: block; width: 100%; margin-top: .25rem; padding: .5rem; font: inherit; }

@@ -1,4 +1,5 @@
 import { animatedGif } from "./gif.js";
+import { readShare, shareHash } from "./relay.js";
 
 const side = 12;
 const limit = 12;
@@ -41,6 +42,7 @@ function refresh() {
 }
 
 function rebuildStrip() {
+  clearReceipt();
   strip.replaceChildren();
   frames.forEach((frame,i) => {
     const button = document.createElement("button");
@@ -63,8 +65,14 @@ function stop() {
   board.classList.remove("playing");
 }
 
+function clearReceipt() {
+  $("manual").hidden = true;
+  $("notice").textContent = "";
+}
+
 function paint(index) {
   if (frames[current][index] === brush) return;
+  clearReceipt();
   frames[current][index] = brush;
   board.children[index].setAttribute("aria-pressed",String(!!brush));
   thumbnail(strip.children[current].firstChild, frames[current]);
@@ -147,7 +155,7 @@ function play() {
   board.classList.add("playing");
 }
 $("play").onclick = () => { if (timer !== null) stop(); else play(); };
-$("speed").onchange = () => { if (timer !== null) play(); };
+$("speed").onchange = () => { clearReceipt(); if (timer !== null) play(); };
 $("save").onclick = () => {
   const blob = animatedGif(frames,side,Number($("speed").value),[page,ink]);
   const url = URL.createObjectURL(blob);
@@ -158,4 +166,38 @@ $("save").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   $("notice").textContent = "已生成 " + frames.length + " 帧的 GIF。";
 };
+
+$("share").onclick = async () => {
+  const link = new URL("./", location.href);
+  link.hash = shareHash(frames, $("speed").value);
+  clearReceipt();
+  try {
+    await navigator.clipboard.writeText(link.href);
+    $("notice").textContent = "接画链接已复制，朋友打开就能继续画。";
+  } catch {
+    $("manual").hidden = false;
+    $("address").value = link.href;
+    $("address").select();
+    $("notice").textContent = "请手动复制接画链接。";
+  }
+};
+
+function openRelay() {
+  const shared = readShare(location.hash);
+  if (!shared) {
+    if (location.hash.startsWith("#flip")) {
+      $("notice").textContent = "接画链接不完整或版本不支持，请向朋友索取完整链接。";
+    }
+    return;
+  }
+  stop();
+  frames.splice(0, frames.length, ...shared.frames);
+  $("speed").value = shared.delay;
+  current = frames.length - 1;
+  rebuildStrip();
+  $("intro").textContent = "这本画稿由朋友传来。可以直接改画，也可以复制一帧接着画，最多 12 帧。画好后，复制新链接传给下一位。";
+}
+
 rebuildStrip();
+openRelay();
+window.addEventListener("hashchange", openRelay);
