@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>纸动 · 作品进化室</title>
+<title>花窗 · 作品进化室</title>
 <script>
 const hash = location.hash;
-const path = /^#[rh]1-/i.test(hash) ? "beat/" : /^#p1-/i.test(hash) ? "press/" : "flipbook/";
+const path = /^#[rh]1-/i.test(hash) ? "beat/" : /^#p1-/i.test(hash) ? "press/" : /^#flip1-/i.test(hash) ? "flipbook/" : "paper/";
 location.replace(path + hash);
 </script>
 </head>
-<body><a href="./flipbook/">进入纸动</a> · <a href="./works/">往期作品</a></body>
+<body><a href="./paper/">进入花窗</a> · <a href="./works/">往期作品</a></body>
 </html>

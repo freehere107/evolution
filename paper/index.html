@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e5">
+<title>花窗 · 八折剪纸</title>
+<link rel="stylesheet" href="./paper.css">
+<script type="module" src="./paper.js"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 21 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section aria-label="剪纸台">
+    <h1>花窗 <span>八折剪纸</span></h1>
+    <p>选一把花剪，点红纸落刀。沿折痕剪，看看相邻的花纹怎样连成一片。</p>
+    <fieldset>
+      <legend>刀形</legend>
+      <button aria-pressed="true" data-shape="circle"><i></i>圆孔</button>
+      <button aria-pressed="false" data-shape="diamond"><i></i>菱角</button>
+      <button aria-pressed="false" data-shape="leaf"><i></i>柳叶</button>
+    </fieldset>
+    <label for="size">刀口大小</label><input id="size" type="range" min="6" max="42" value="16">
+    <canvas id="fold" width="600" height="370" tabindex="0" aria-label="折纸。点按落刀，或用方向键移位，按空格或回车落刀。"></canvas>
+    <div class="tools"><button id="undo" disabled>撤回</button><button id="clear">重新裁纸</button><span role="status" id="status"></span></div>
+  </section>
+  <figure>
+    <canvas id="print" width="1024" height="1024" aria-label="实时展开的八重对称窗花"></canvas>
+    <figcaption><span>展开图 · 透明底</span><button id="save">下载 PNG</button></figcaption>
+  </figure>
+</main>
+</body>
+</html>

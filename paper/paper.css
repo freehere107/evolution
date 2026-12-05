@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #272821; background: #f6f1e5; font: 1rem/1.6 "PingFang SC", sans-serif; }
+header, main { width: min(68rem, 92%); margin: auto; }
+header, figcaption, .tools { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+header { padding: 1rem 0; border-bottom: 1px solid #c7c1ad; font-size: .875rem; }
+a { color: inherit; text-underline-offset: .25em; }
+main { display: grid; grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr); gap: 7%; align-items: center; padding: 2.5rem 0; }
+h1 { margin: 0; font: 600 clamp(3rem, 6vw, 5rem)/1.12 "Songti SC", serif; color: #a32619; }
+h1 span { color: #272821; font-size: 1.125rem; letter-spacing: .15em; }
+p { max-width: 24rem; }
+fieldset { margin: 0 0 .85rem; padding: 0; border: 0; display: flex; gap: .4rem; }
+legend { margin-bottom: .25rem; }
+button { font: inherit; border: 1px solid #958f80; padding: .5rem .85rem; background: transparent; color: inherit; cursor: pointer; min-height: 44px; }
+button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed="true"], #save { background: #262e28; color: white; border-color: #262e28; }
+i { display: inline-block; width: .85rem; height: .85rem; background: currentColor; margin-right: .5rem; border-radius: 50%; }
+[data-shape="diamond"] i { transform: rotate(45deg) scale(.8); border-radius: 0; }
+[data-shape="leaf"] i { border-radius: 95% 0; }
+input { width: 58%; vertical-align: middle; margin-left: .75rem; accent-color: #a32619; }
+:focus-visible { outline: 3px solid #156994; outline-offset: 2px; }
+canvas { width: 100%; height: auto; display: block; }
+#fold { background: #e6dfce; cursor: crosshair; margin: .75rem 0; }
+#status { margin-left: auto; font-size: .875rem; }
+figure { margin: 0; padding: 6%; background: #fffdf3; box-shadow: 0 7px 24px #4c341715; }
+figcaption { margin-top: 1rem; font-size: .9rem; }
+@media(max-width: 700px) {
+  main { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem 0; }
+  #fold { max-height: 12rem; width: auto; max-width: 100%; margin: .5rem auto; }
+  p { margin: .5rem 0; }
+  figure { padding: 4%; }
+  button { padding-inline: .6rem; }
+}
