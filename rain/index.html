@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112c32">
+  <title>听雨 · 窗边调音台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 23 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section class="window" aria-label="夜雨中的屋檐与院落">
+    <canvas id="scene" width="720" height="720" aria-hidden="true"></canvas>
+    <div class="window-title"><h1>听雨</h1><span>窗边调音台</span></div>
+  </section>
+  <section class="console" aria-labelledby="mix-title">
+    <h2 id="mix-title">调一场雨</h2>
+    <p>从一处窗景开始，推开三路声音。把喜欢的雨夜录成一段八秒循环。</p>
+    <fieldset><legend>选择窗景</legend>
+      <div class="presets">
+        <button data-preset="0" aria-pressed="true">檐下</button>
+        <button data-preset="1" aria-pressed="false">细雨</button>
+        <button data-preset="2" aria-pressed="false">雷夜</button>
+      </div>
+    </fieldset>
+    <div class="channels">
+      <label for="rain">雨幕 <output for="rain">65%</output><input id="rain" type="range" min="0" max="100" value="65"></label>
+      <label for="drops">檐滴 <output for="drops">75%</output><input id="drops" type="range" min="0" max="100" value="75"></label>
+      <label for="thunder">远雷 <output for="thunder">15%</output><input id="thunder" type="range" min="0" max="100" value="15"></label>
+    </div>
+    <div class="transport"><button id="play" aria-pressed="false">试听循环</button><button id="export">下载 WAV</button></div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

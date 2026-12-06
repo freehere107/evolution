@@ -1,0 +1,36 @@
+:root { color-scheme: dark; font-family: Inter,"PingFang SC","Microsoft YaHei",sans-serif; color:#eaf0e2; background:#101f25; }
+* { box-sizing:border-box; }
+body { margin:0; }
+header,main { width:min(calc(100% - 3rem), 71rem); margin:auto; }
+header { display:flex; justify-content:space-between; align-items:center; column-gap:1rem; padding:1.15rem 0; border-bottom:1px solid #385058; color:#c9d7ce; font-size:.9rem; }
+a { color:inherit; text-underline-offset:.25em; }
+main { display:grid; grid-template-columns: minmax(0,1.26fr) minmax(17rem,.84fr); align-items:center; gap:clamp(2rem,7vw,6rem); padding:clamp(1.5rem,5vw,4rem) 0; }
+.window { position:relative; border:1px solid #39525b; background:#1d444d; overflow:hidden; }
+canvas { display:block; width:100%; height:auto; }
+.window-title { position:absolute; top:7%; left:7%; }
+h1 { font:500 clamp(3.8rem,8vw,6.7rem)/1.15 "Songti SC",serif; margin:0; color:#f7efcf; letter-spacing:.06em; }
+.window-title span { display:block; margin-top:.4rem; font-size:1rem; letter-spacing:.22em; }
+h2 { font:600 clamp(2rem,4vw,3rem)/1.25 "Songti SC",serif; margin:0; }
+p { color:#b9c9c7; line-height:1.8; }
+fieldset { padding:0; border:0; margin:1.5rem 0; }
+legend { margin-bottom:.6rem; }
+.presets,.transport { display:flex; flex-wrap:wrap; gap:.55rem; }
+button { border:1px solid #678483; background:transparent; color:inherit; padding:.65rem 1rem; font:inherit; min-height:44px; cursor:pointer; }
+.presets button { border-radius:1.4rem; }
+.presets [aria-pressed=true] { border-color:#e1c789; background:#304449; color:#ffe7a8; }
+.channels { border-top:1px solid #39525b; }
+.channels label { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.2rem 1rem; padding:.7rem 0; border-bottom:1px solid #39525b; }
+output { color:#d5c28b; font: .9rem monospace; }
+input[type=range] { grid-column:1 / -1; width:100%; margin:0; accent-color:#e4bd78; min-height:1.7rem; cursor:pointer; }
+.transport { margin-top:1.5rem; }
+#play { background:#eece8b; color:#182c2d; border-color:#eece8b; }
+:focus-visible { outline:3px solid #fff1b1; outline-offset:3px; }
+#status { min-height:1.7em; margin:.55rem 0 0; }
+@media(max-width:720px) {
+  header,main { width:min(calc(100% - 2rem),35rem); }
+  main { grid-template-columns:1fr; gap:1.4rem; }
+  .window { height:clamp(14rem,68vw,22rem); }
+  canvas { height:100%; object-fit:cover; object-position:center 58%; }
+  .window-title { top:9%; }
+  fieldset { margin:1rem 0; }
+}
