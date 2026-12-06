@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f1e5">
 <title>花窗 · 八折剪纸</title>
-<link rel="stylesheet" href="./paper.css">
-<script type="module" src="./paper.js"></script>
+<link rel="stylesheet" href="./paper.css?v=22">
+<script type="module" src="./paper.js?v=22"></script>
+<script type="module" src="./lantern.js"></script>
 </head>
 <body>
-<header><span>作品进化室 / 第 21 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
-<main>
+<header><span>作品进化室 / 第 22 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main id="desk">
   <section aria-label="剪纸台">
     <h1>花窗 <span>八折剪纸</span></h1>
     <p>选一把花剪，点红纸落刀。沿折痕剪，看看相邻的花纹怎样连成一片。</p>
@@ -26,8 +27,28 @@
   </section>
   <figure>
     <canvas id="print" width="1024" height="1024" aria-label="实时展开的八重对称窗花"></canvas>
-    <figcaption><span>展开图 · 透明底</span><button id="save">下载 PNG</button></figcaption>
+    <figcaption><span>展开图 · 透明底</span><button id="save">下载 PNG</button><button id="make">做成纸灯</button></figcaption>
   </figure>
+</main>
+<main id="lamp" hidden>
+  <h1>纸灯 <span>四面灯罩</span></h1>
+  <p>每面宽 64 毫米，高 92 毫米。四面共用你剪的窗花。</p>
+  <div class="settings">
+    <fieldset>
+      <legend>印色</legend>
+      <button data-ink="#b52619" aria-pressed="true">朱红</button>
+      <button data-ink="#146257" aria-pressed="false">松绿</button>
+      <button data-ink="#294371" aria-pressed="false">靛蓝</button>
+    </fieldset>
+    <label>灯上题字<input id="greeting" maxlength="18" value="灯火可亲" placeholder="留空可手写"></label>
+  </div>
+  <canvas id="pattern" width="2680" height="920" aria-label="四面纸灯展开图，右端为粘贴边"></canvas>
+  <ol>
+    <li>选 A4 横向、实际大小（100%）打印，也可在打印窗口保存 PDF。</li>
+    <li>沿外框剪下长条，图案朝外，沿虚线折成方筒。把右端粘贴边贴到第一面背后。</li>
+    <li>把灯罩套在 LED 小灯外，让纸面透光。</li>
+  </ol>
+  <div class="tools"><button id="back">回去剪纸</button><button id="print-lamp">打印灯罩</button></div>
 </main>
 </body>
 </html>

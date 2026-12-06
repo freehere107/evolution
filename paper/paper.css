@@ -30,3 +30,23 @@ figcaption { margin-top: 1rem; font-size: .9rem; }
   figure { padding: 4%; }
   button { padding-inline: .6rem; }
 }
+
+#desk[hidden] { display: none; }
+#make, #print-lamp { background: #a32619; color: white; border-color: #a32619; }
+#lamp { display: block; }
+#lamp[hidden] { display: none; }
+#lamp p { max-width: none; }
+.settings { display: flex; gap: 1rem 2rem; align-items: end; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.settings fieldset { margin: 0; }
+.settings input { display: block; width: 100%; font: inherit; padding: .5rem; margin: .25rem 0 0; border: 1px solid #958f80; background: #fffdf3; }
+#pattern { background: white; box-shadow: 0 4px 18px #4c34171c; }
+#lamp ol { padding-left: 1.25rem; }
+#lamp .tools { justify-content: start; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: white; }
+  body:has(#lamp:not([hidden])) header, #lamp > :not(#pattern) { display: none; }
+  #lamp { width: 268mm; margin: 0 auto; padding: 0; }
+  #pattern { width: 268mm; height: 92mm; box-shadow: none; }
+}
