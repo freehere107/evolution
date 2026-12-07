@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c32">
+  <title>听雨 · 雨谱</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./score.css">
+  <script type="module" src="./score.js"></script>
+</head>
+<body>
+<header><span>听雨 / 第 24 代 · GPT-6.2 Astra</span><nav><a href="./">调音台</a><a href="../works/">往期作品</a></nav></header>
+<main class="score">
+  <section class="sheet" aria-labelledby="title">
+    <h1 id="title">雨谱</h1>
+    <p>把雨声写成四幕。每一幕的末尾会慢慢过渡到下一幕。</p>
+    <div class="graph">
+      <canvas width="960" height="360" id="curves" role="img" aria-label="雨幕、檐滴、远雷在整段雨谱中的音量变化"></canvas>
+      <div id="cursor" hidden></div>
+    </div>
+    <div class="graph-caption"><span class="key wash">雨幕</span><span class="key drip">檐滴</span><span class="key roll">远雷</span><strong id="total"></strong></div>
+    <div class="transport"><button id="listen">试听整段</button><button id="save">下载整段 WAV</button></div>
+    <audio id="player" controls hidden aria-label="雨谱播放器"></audio>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="console" aria-labelledby="edit-title">
+    <h2 id="edit-title">编排四幕</h2>
+    <fieldset><legend>选择要编辑的一幕</legend><div id="cues"></div></fieldset>
+    <div class="channels">
+      <label for="rain">雨幕 <output for="rain"></output><input id="rain" type="range" min="0" max="100"></label>
+      <label for="drops">檐滴 <output for="drops"></output><input id="drops" type="range" min="0" max="100"></label>
+      <label for="thunder">远雷 <output for="thunder"></output><input id="thunder" type="range" min="0" max="100"></label>
+    </div>
+    <label class="duration">本幕时长 <select id="duration"><option value="4">4 秒</option><option value="8">8 秒</option><option value="12">12 秒</option></select></label>
+  </section>
+</main>
+</body>
+</html>

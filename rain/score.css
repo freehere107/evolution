@@ -1,0 +1,22 @@
+header nav { display:flex; gap:1rem; }
+main.score { align-items:start; }
+.sheet h1 { font-size:clamp(3.6rem,7vw,6rem); }
+.graph { position:relative; margin-top:1.4rem; background:#142b32; border:1px solid #4b676d; }
+.graph canvas { width:100%; height:auto; }
+#cursor { position:absolute; top:0; bottom:0; width:2px; background:white; pointer-events:none; }
+.graph-caption { display:flex; align-items:center; gap:.9rem; flex-wrap:wrap; padding:.7rem 0; color:#d2e2dc; font-size:.91rem; }
+.graph-caption strong { margin-left:auto; font-variant-numeric:tabular-nums; }
+.key::before { content:""; display:inline-block; width:.9rem; height:3px; vertical-align:middle; margin-right:.25rem; background:var(--ink); }
+.wash { --ink:#82d0d8; } .drip { --ink:#edc876; } .roll { --ink:#c6a2e8; }
+#listen { color:#182c2d; background:#eece8b; }
+#player { width:100%; margin-top:1rem; }
+#cues { display:grid; grid-template-columns:repeat(4,1fr); gap:.35rem; }
+#cues button { padding:.5rem .1rem; }
+#cues button[aria-pressed=true] { border-color:#edc876; color:#f6d48b; background:#284348; }
+.duration { display:flex; align-items:center; justify-content:space-between; padding:.8rem 0; }
+select { font:inherit; padding:.5rem; color:inherit; background:#1d353c; border:1px solid #678483; }
+@media(max-width:720px) {
+  .score .console { grid-row:2; }
+  .graph { margin-top:.75rem; }
+  .sheet p { margin:.4rem 0; }
+}

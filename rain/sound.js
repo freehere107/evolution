@@ -55,7 +55,15 @@ export function buildTracks() {
 }
 
 export function wavBlob(tracks, levels) {
-  const bytes = new ArrayBuffer(44 + length * 2);
+  return encodeWav(length, i => {
+    let mixed = 0;
+    for (let channel = 0; channel < tracks.length; channel++) mixed += tracks[channel][i] * levels[channel];
+    return mixed;
+  });
+}
+
+export function encodeWav(sampleCount, sampleAt) {
+  const bytes = new ArrayBuffer(44 + sampleCount * 2);
   const view = new DataView(bytes);
   function text(at, value) {
     for (let i = 0; i < value.length; i++) view.setUint8(at + i, value.charCodeAt(i));
@@ -65,10 +73,9 @@ export function wavBlob(tracks, levels) {
   view.setUint16(20, 1, true); view.setUint16(22, 1, true);
   view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true); view.setUint16(34, 16, true);
-  text(36, "data"); view.setUint32(40, length * 2, true);
-  for (let i = 0; i < length; i++) {
-    let mixed = 0;
-    for (let channel = 0; channel < tracks.length; channel++) mixed += tracks[channel][i] * levels[channel];
+  text(36, "data"); view.setUint32(40, sampleCount * 2, true);
+  for (let i = 0; i < sampleCount; i++) {
+    const mixed = sampleAt(i);
     view.setInt16(44 + 2 * i, Math.round(Math.max(-1, Math.min(1, mixed)) * 32767), true);
   }
   return new Blob([bytes], {type:"audio/wav"});
