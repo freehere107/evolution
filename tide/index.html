@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <title>趁潮 · 踏石过海</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 25 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section class="guide">
+    <h1>趁潮 <small>踏石过海</small></h1>
+    <label for="bay">选择海湾</label>
+    <select id="bay"><option>浅滩</option><option>北岬</option><option>回潮湾</option></select>
+    <p>带着红点从西岸走到东岸的旗子。每回合可以上下左右走一格，也可以原地等潮。</p>
+    <p>石上的数字是高度。落脚时，石头必须<strong>高于下一回合的潮位</strong>，等潮也一样。潮位按 0、1、2、1 循环。</p>
+    <ol id="forecast" aria-label="潮位预报"></ol>
+  </section>
+  <section class="play" aria-label="过海">
+    <div class="meter"><strong id="remaining"></strong><span>白框内可落脚</span></div>
+    <div id="sea" role="group" aria-label="海湾石阵"></div>
+    <div class="controls">
+      <button id="wait">等一回合</button>
+      <button id="undo">退一步</button>
+      <button id="reset">重走</button>
+    </div>
+    <p id="message" role="status"></p>
+    <button id="next" hidden>去下一湾</button>
+  </section>
+</main>
+</body>
+</html>
