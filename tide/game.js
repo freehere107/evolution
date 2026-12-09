@@ -1,12 +1,23 @@
+import { tide, start, goal, canLand, readMap, shortestCrossing } from "./water.js";
+
 // Zero is open water. A stone of height 3 stays dry throughout the tide cycle.
-const bays = [
+const standardBays = [
   { rows: ["22310", "02021", "33213", "11311", "11022"], limit: 6 },
   { rows: ["12311", "20030", "31033", "11023", "31203"], limit: 12 },
   { rows: ["01120", "11022", "30303", "13202", "13131"], limit: 15 },
 ];
-const tide = [0, 1, 2, 1];
-const start = 10;
-const goal = 14;
+const map = readMap();
+const limit = map && shortestCrossing(map);
+const bays = limit ? [{ rows: [map], limit }] : standardBays;
+if (limit) {
+  document.querySelector("#standard").hidden = true;
+  document.querySelector("#custom").hidden = false;
+  const design = document.querySelector("#design");
+  design.href = "./make.html?map=" + map;
+  design.textContent = "改画这座海湾";
+} else if (new URLSearchParams(location.search).has("map")) {
+  document.querySelector("#standard").prepend("这张海图无效，已打开三湾。 ");
+}
 const bay = document.querySelector("#bay");
 const sea = document.querySelector("#sea");
 const forecast = document.querySelector("#forecast");
@@ -16,10 +27,6 @@ const reset = document.querySelector("#reset");
 const next = document.querySelector("#next");
 const message = document.querySelector("#message");
 const routes = bays.map(() => [start]);
-
-function adjacent(a, b) {
-  return Math.abs(a % 5 - b % 5) + Math.abs(Math.floor(a / 5) - Math.floor(b / 5)) === 1;
-}
 
 function move(position) {
   routes[bay.selectedIndex].push(position);
@@ -71,9 +78,9 @@ function render() {
     const here = position === i;
     button.classList.toggle("here", here);
     button.classList.toggle("wet", height <= current);
-    button.disabled = !active || !adjacent(position, i) || height <= upcoming;
+    button.disabled = !active || here || !canLand(position, i, height, turn);
     if (!button.disabled) exits++;
-    if (here) wait.disabled = !active || height <= upcoming;
+    if (here) wait.disabled = !active || !canLand(position, i, height, turn);
     const place = i === start ? "西岸" : i === goal ? "东岸终点" : "";
     const label = "第 " + (Math.floor(i / 5) + 1) + " 行第 " + (i % 5 + 1) + " 列，高 " + height;
     button.setAttribute("aria-label", place + label + (here ? "，当前位置" : ""));
@@ -83,8 +90,9 @@ function render() {
   reset.disabled = turn === 0;
   next.hidden = !won || bay.selectedIndex === bays.length - 1;
   if (won) {
-    message.textContent = "抵达东岸，用了 " + turn + " 回合。" +
-      (routes.every(path => path.at(-1) === goal) ? "三处海湾都渡过了！" : "");
+    message.textContent = "抵达东岸，用了 " + turn + " 回合。";
+    if (limit) message.textContent += "你走出了最短路线！";
+    else if (routes.every(path => path.at(-1) === goal)) message.textContent += "三处海湾都渡过了！";
   } else if (!active) {
     message.textContent = "渡海时间到了。退一步找条近路，或从西岸重走。";
   } else if (wait.disabled && !exits) {
@@ -100,6 +108,7 @@ function render() {
   }
 }
 
+if (limit) bay.selectedIndex = 0;
 bay.addEventListener("change", buildBoard);
 wait.onclick = () => move(routes[bay.selectedIndex].at(-1));
 undo.onclick = () => { routes[bay.selectedIndex].pop(); render(); };

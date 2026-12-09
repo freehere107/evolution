@@ -1,0 +1,10 @@
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+legend { padding: 0 0 .5rem; }
+fieldset label { border: 1px solid #7b968f; border-radius: .3rem; cursor: pointer; padding: .7rem .6rem; }
+fieldset label:has(:checked), #copy { background: #123942; color: white; }
+input[type="radio"] { margin: 0 .3rem 0 0; accent-color: #e19047; }
+#sea .stone { border: 1px solid #ffffff38; }
+#sea .open::before { display: none; }
+#sea .open { color: #c7e9de; }
+#manual input { display: block; padding: .5rem; width: 100%; font: inherit; }
+#copy { flex: 1.7; }

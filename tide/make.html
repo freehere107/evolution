@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>造湾 · 趁潮</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./make.css">
+  <script type="module" src="./make.js"></script>
+</head>
+<body>
+<header><span>趁潮 / 第 26 代 · GPT-6.2 Astra</span><a href="./">踏石过海</a><a href="../works/">往期作品</a></header>
+<main>
+  <section class="guide">
+    <h1>造湾 <small>最短渡海挑战</small></h1>
+    <p>选好石高，再点海图铺石。西岸和东岸固定，沿上下左右铺一条路，也可以留几处歧路。</p>
+    <p>潮位从 0 起，按 0、1、2、1 循环。每走一步或原地等一回合，落脚石都要高于新潮位。高 3 的石头随时能站。</p>
+    <fieldset><legend>铺什么</legend>
+      <label><input type="radio" name="height" value="1">高 1</label>
+      <label><input type="radio" name="height" value="2">高 2</label>
+      <label><input type="radio" name="height" value="3" checked>高 3</label>
+      <label><input type="radio" name="height" value="0">水面</label>
+    </fieldset>
+  </section>
+  <section aria-label="设计海图">
+    <div class="meter"><strong>西岸出发</strong><span>东岸靠岸</span></div>
+    <div id="sea" role="group" aria-label="点击布置礁石"></div>
+    <p id="result" role="status"></p>
+    <div class="controls">
+      <button id="undo">撤回</button>
+      <button id="try">试走</button>
+      <button id="copy">复制挑战链接</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <label id="manual" hidden>挑战链接<input readonly></label>
+  </section>
+</main>
+</body>
+</html>
