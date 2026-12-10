@@ -1,0 +1,28 @@
+:root { color-scheme: dark; font: 100%/1.7 Inter, "PingFang SC", sans-serif; color: #f6f1df; background: #0d1625; }
+* { box-sizing: border-box; }
+body { margin: auto; width: min(70rem, 92%); }
+header { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 1.2rem 0; border-bottom: 1px solid #3c4759; font-size: .9rem; }
+a { color: inherit; text-underline-offset: .3em; }
+main { display: grid; grid-template-columns: 1fr 1.9fr; gap: 7%; align-items: center; padding: 2.5rem 0; }
+h1 { margin: 0; font: 500 clamp(3rem, 7vw, 6rem)/1.15 "Songti SC", serif; color: #ffdb8f; }
+#guide { margin: 1rem 0 2rem; }
+input, button { font: inherit; padding: .55rem .9rem; border: 1px solid #657388; background: #172234; color: inherit; border-radius: .25rem; }
+input { width: 100%; margin: .4rem 0 1rem; }
+button { cursor: pointer; min-height: 44px; }
+button:disabled { opacity: .52; cursor: default; }
+.tools { display: flex; gap: .5rem; }
+.tools button { flex: 1; }
+#save, button[aria-pressed=true] { background: #ffdb8f; border-color: #ffdb8f; color: #152034; }
+#save { width: 100%; font-weight: 650; }
+:focus-visible { outline: 3px solid #9fe3ff; outline-offset: 3px; }
+figure { margin: 0; }
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
+figcaption, #status { font-size: .9rem; color: #b6c8dc; margin: .7rem 0; }
+@media (max-width: 720px) {
+  main { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; padding: 1rem 0; }
+  section { display: contents; }
+  figure { order: -1; }
+  h1, #guide { order: -2; }
+  #guide, #status, input { margin: 0; }
+  figcaption { margin-bottom: 0; }
+}

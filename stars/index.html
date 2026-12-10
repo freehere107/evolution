@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1625">
+  <title>缀星 · 星座绘图台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./atlas.js"></script>
+</head>
+<body>
+<header><span>作品进化室 / 第 27 代 · GPT-6.2 Astra</span><a href="../works/">往期作品</a></header>
+<main>
+  <section>
+    <h1>缀星</h1>
+    <p id="guide">点一下夜空，挂上一颗星。接着点，星光就会连成线。</p>
+    <label for="name">给星座取个名字</label>
+    <input id="name" maxlength="24" placeholder="无名星座" autocomplete="off">
+    <div class="tools">
+      <button id="lift" disabled aria-pressed="false">另起一笔</button>
+      <button id="undo" disabled>撤回一颗</button>
+    </div>
+    <p id="status" role="status"></p>
+    <button id="save" disabled>收藏星图 · PNG</button>
+  </section>
+  <figure>
+    <canvas width="1440" height="1440" tabindex="0" role="application" aria-label="星图画布" aria-describedby="guide keys"></canvas>
+    <figcaption id="keys">键盘绘图时，用方向键移动，按空格落星。</figcaption>
+  </figure>
+</main>
+</body>
+</html>
