@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e3">
+  <title>合箱 · 旅行收纳拼图</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./pack.js"></script>
+</head>
+<body>
+<header><span><b aria-hidden="true">▥</b> 作品进化室 <i>/</i> 第 29 代 · GPT-6.2 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <div class="mast">
+    <div><h1>合箱<span>旅行收纳拼图</span></h1><p>把旅途要用的物件放进行李箱。填满最后一格，领一张目的地行李签。</p></div>
+    <canvas id="postcard" width="372" height="170" aria-hidden="true"></canvas>
+  </div>
+  <nav id="trips" aria-label="选择目的地"></nav>
+  <div class="desk">
+    <section class="packing" aria-labelledby="destination">
+      <div class="heading"><h2 id="destination"></h2><span id="count"></span></div>
+      <div class="case"><div class="handle"></div><div class="latch l"></div><div class="latch r"></div>
+        <div class="lining"><div id="board" role="group" aria-label="行李箱格子"><canvas id="cloth" aria-hidden="true"></canvas><div id="squares"></div></div></div>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="manifest" aria-labelledby="manifest-title">
+      <div class="heading"><h2 id="manifest-title">随身物件</h2><span id="measure"></span></div>
+      <p class="directions">选物件后点格子，白点对准落点。点已装物件可取回。</p>
+      <div id="pieces"></div>
+      <div class="tools">
+        <button id="rotate" type="button">↻ 旋转物件</button>
+        <button id="hint" type="button">看提示</button>
+        <button id="restart" type="button">重装</button>
+      </div>
+    </section>
+  </div>
+  <section id="receipt" hidden aria-labelledby="ticket-title">
+    <canvas id="ticket" width="1120" height="420" aria-label="本程纪念行李签"></canvas>
+    <div><h2 id="ticket-title"></h2><p id="arrival"></p>
+      <button id="download" type="button">保存行李签 ↓</button> <button id="next" type="button"></button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
