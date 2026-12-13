@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e3">
+  <title>寄一只箱子 · 合箱</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./maker.css">
+  <script type="module" src="./maker.js"></script>
+</head>
+<body>
+<header><span><b aria-hidden="true">▥</b> 合箱 <i>/</i> 第 30 代 · GPT-6.2 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <div class="mast"><div><h1>寄一只箱子</h1><p>给四件行李裁出形状。朋友会收到一只空箱，装好后才能打开行李签上的留言。</p></div>
+    <canvas id="postcard" width="372" height="170" aria-hidden="true"></canvas></div>
+  <div class="post-counter"><a href="./">← 返回三站旅行</a></div>
+  <div class="mail-desk">
+    <section aria-labelledby="cut"><div class="heading"><h2 id="cut">裁出行李形状</h2><span>4 × 4 格</span></div>
+      <p class="directions">选一件物品，点格子给它改形。每件占 2 至 6 格，同一件的格子须沿边相连。</p>
+      <div id="inks" role="group" aria-label="要修改的物件"></div>
+      <div class="quilt"><canvas id="pattern" width="480" height="480" aria-hidden="true"></canvas>
+        <div id="cut-grid" role="group" aria-label="行李形状编辑区"></div></div>
+      <div class="proof"><p id="check" role="status"></p><button id="undo" type="button" disabled>撤回一格</button></div>
+    </section>
+    <section class="letter" aria-labelledby="send"><h2 id="send">填写行李签</h2>
+      <label for="address">寄往</label><input id="address" maxlength="12" autocomplete="off" placeholder="目的地">
+      <label for="message">合箱后拆阅的留言</label><input id="message" maxlength="36" autocomplete="off" placeholder="给收件人写一句话">
+      <label for="scene">行李签图案</label><select id="scene"><option value="0">海岸</option><option value="1">森林</option><option value="2">雪山</option></select>
+      <div class="send-actions"><button id="copy" type="button">复制挑战链接</button><a id="playtest" href="./">自己试装 ↗</a></div>
+      <p id="delivery" role="status"></p><input id="fallback" aria-label="挑战链接" readonly hidden>
+    </section>
+  </div>
+</main>
+</body>
+</html>

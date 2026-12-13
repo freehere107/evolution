@@ -1,16 +1,36 @@
-import { routes, absoluteCells, boardCells, fits, completion, restore } from "./puzzle.js";
+import { routes as regularTrips, absoluteCells, boardCells, fits, completion, restore } from "./puzzle.js";
 import { drawFabric, drawPostcard, drawTag } from "./art.js";
+import { readMail } from "./mail.js";
 
+const mail = readMail(location.hash);
+const routes = mail ? [mail.route] : regularTrips;
 const el = id => document.getElementById(id);
 const size = 112;
 const storagePrefix = "evolution-suitcase-v1/";
 let routeIndex, route, packed, turns, selected, hovered, hint, focusIndex;
-let earned = routes.map((_, index) => read("tag/"+index) === true);
+
+// Keep the most recently opened mail in a single slot, separate from all three regular trips.
+const mailStorage = "evolution-suitcase-mail-v1";
+function readMailProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(mailStorage));
+    if (saved?.address === location.hash) return saved;
+  } catch { /* storage is optional */ }
+  return { address: location.hash };
+}
+const mailProgress = mail ? readMailProgress() : null;
 
 function read(key) {
+  if (mailProgress) return mailProgress[key];
   try { return JSON.parse(localStorage.getItem(storagePrefix + key)); } catch { return null; }
 }
+const earned = routes.map((_, index) => read("tag/"+index) === true);
 function write(key, value) {
+  if (mailProgress) {
+    mailProgress[key] = value;
+    try { localStorage.setItem(mailStorage, JSON.stringify(mailProgress)); } catch { /* optional */ }
+    return;
+  }
   try { localStorage.setItem(storagePrefix + key, JSON.stringify(value)); } catch { /* Play continues without storage. */ }
 }
 const say = message => { el("feedback").textContent = message; };
@@ -26,7 +46,7 @@ function openRoute(index) {
   if (done() && !earned[index]) { earned[index]=true;write("tag/"+index,true); }
   hint = null; hovered = null; focusIndex = 0;
   write("route", index);
-  drawPostcard(el("postcard"), index);
+  drawPostcard(el("postcard"), mail?.scene ?? index);
   el("destination").textContent = route.subtitle;
   el("measure").textContent = route.width+" × "+route.height+" 格";
   const board = el("board");
@@ -193,10 +213,11 @@ function render(){
   el("rotate").disabled=selected<0;el("hint").disabled=done();
   el("restart").disabled=!packed.some(Boolean);el("receipt").hidden=!earned[routeIndex];
   if(earned[routeIndex]){
-    drawTag(el("ticket"),route,routeIndex);
+    drawTag(el("ticket"),route,mail?.scene ?? routeIndex,mail?.note);
     el("ticket-title").textContent=route.name+"站行李签";
-    el("arrival").textContent="已收齐 "+earned.filter(Boolean).length+" / 3 张行李签";
-    el("next").textContent=routeIndex<2?"前往"+routes[routeIndex+1].name+"站 →":"返回海盐站 →";
+    el("arrival").textContent=mail ? (mail.note || "这只行李箱已签收。") : "已收齐 "+earned.filter(Boolean).length+" / 3 张行李签";
+    el("next").hidden=!!mail;
+    if (!mail) el("next").textContent=routeIndex<routes.length-1?"前往"+routes[routeIndex+1].name+"站 →":"返回海盐站 →";
   }
   paint();
 }
@@ -220,5 +241,17 @@ el("download").addEventListener("click",()=>{
   const link=document.createElement("a");link.download="合箱-"+route.name+"站.png";
   link.href=el("ticket").toDataURL("image/png");link.click();
 });
+if (mail) {
+  el("classic").hidden = false;
+  el("source").textContent = "朋友寄来的行李箱";
+  el("trips").hidden = true;
+  document.querySelector(".mast p").textContent = "为" + mail.name + "站重新装好这四件行李，拆开你的行李签。";
+  document.title = mail.name + "站 · 合箱";
+} else if (location.hash.startsWith("#case1")) {
+  el("link-warning").hidden = false;
+  el("link-warning").textContent = "这张寄箱链接不完整，可以请寄件人重发，或先玩下面的三站旅行。";
+}
+// A second letter opened in the same tab must use its own pieces and progress.
+window.addEventListener("hashchange", () => location.reload());
 const last=read("route");
 openRoute(Number.isInteger(last) && last>=0 && last<routes.length ? last : 0);

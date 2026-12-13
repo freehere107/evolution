@@ -1,4 +1,4 @@
-const itemTypes = [
+export const itemTypes = [
   ["卷毯", "#e89569"], ["水壶", "#8bb9b1"], ["外套", "#e1b95b"], ["书袋", "#92a583"],
   ["围巾", "#af94a4"], ["相机", "#83a7c3"], ["茶盒", "#cc9184"], ["手套", "#b3ad71"]
 ];
@@ -19,7 +19,7 @@ function rotate(cells) {
   return normalize(cells.map(([x, y]) => [-y, x]));
 }
 
-export const routes = trips.map(trip => {
+export function makeRoute(trip) {
   const {layout} = trip;
   const pieces = trip.turns.map((start, id) => {
     const cells = [];
@@ -32,7 +32,9 @@ export const routes = trips.map(trip => {
     return { id, name, color, start, forms, home: { x: cells[0][0], y: cells[0][1], turn: 0 } };
   });
   return { name: trip.name, code: trip.code, subtitle: trip.subtitle, width: layout[0].length, height: layout.length, pieces };
-});
+}
+
+export const routes = trips.map(makeRoute);
 
 // An item's first occupied square is the registration mark shown on its card.
 export function absoluteCells(piece, { x, y, turn }) {

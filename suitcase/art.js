@@ -60,7 +60,7 @@ export function drawPostcard(canvas, trip) {
   landscape(ctx,trip); ctx.restore();
 }
 
-export function drawTag(canvas, route, index) {
+export function drawTag(canvas, route, index, note = "") {
   const ctx = canvas.getContext("2d");
   const dark="#36483d", red="#9b4935", paper="#f3e8c8";
   ctx.fillStyle=paper; ctx.fillRect(0,0,1120,420);
@@ -69,8 +69,15 @@ export function drawTag(canvas, route, index) {
   ctx.strokeStyle="#85785d";ctx.lineWidth=2;ctx.setLineDash([8,8]);
   ctx.beginPath();ctx.moveTo(477,24);ctx.lineTo(477,396);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle=red;ctx.font="bold 25px monospace";ctx.fillText("BAGGAGE  /  "+route.code,508,76);
-  ctx.fillStyle=dark;ctx.font='bold 85px "Songti SC",serif';ctx.fillText(route.name+"站",504,188);
-  ctx.font='30px "PingFang SC",sans-serif';ctx.fillText(route.subtitle,508,243);
+  ctx.fillStyle=dark;ctx.font='bold 85px "Songti SC",serif';ctx.fillText(route.name+"站",504,188,483);
+  if (note) {
+    ctx.font='22px "PingFang SC",sans-serif';
+    const text=Array.from(note);
+    ctx.fillText(text.slice(0,18).join(""),508,221,475);
+    ctx.fillText(text.slice(18).join(""),508,250,475);
+  } else {
+    ctx.font='30px "PingFang SC",sans-serif';ctx.fillText(route.subtitle,508,243,475);
+  }
   ctx.fillRect(508,269,378,2);
   ctx.font="25px monospace";ctx.fillText(route.width+" × "+route.height+"   /   "+route.pieces.length+" 件已装",508,312);
   ctx.font='21px "PingFang SC", sans-serif';ctx.fillText("合箱　·　旅行收纳拼图",508,362);
