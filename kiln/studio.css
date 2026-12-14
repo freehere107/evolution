@@ -1,0 +1,96 @@
+:root {
+  --paper: #f6f1e6;
+  --ink: #342e25;
+  --faint: #766959;
+  --clay: #993d21;
+  --line: #cfc4ae;
+  font: 16px/1.55 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { width: min(1120px, 92%); margin: auto; }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line); padding: 19px 0;
+  font-size: .87rem; color: #604c3b;
+}
+header b {
+  display: inline-grid; place-items: center; width: 31px; height: 31px;
+  margin-right: .5rem; background: var(--clay); color: white;
+  font: 600 21px "Songti SC", serif; transform: rotate(-4deg); vertical-align: middle;
+}
+a { color: inherit; text-underline-offset: .28em; }
+main { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(36px,6vw,90px); padding: 2rem 0; align-items: center; }
+.bench { align-self: center; }
+.scene { position: relative; isolation: isolate; background: #e5d7b9; }
+#wheel { width: 100%; display: block; }
+.stamp {
+  position: absolute; top: 5%; left: 5%; border: 2px solid;
+  font: 600 clamp(12px,1.3vw,18px)/1 "Songti SC", serif;
+  color: #973e28; transform: rotate(-4deg); padding: 3px; pointer-events: none;
+}
+.stamp span { display: block; }
+#guide { margin: 12px 0 0; font-size: .86rem; color: #6d5f4d; text-align: center; }
+#handles { position: absolute; inset: 0; pointer-events: none; }
+#handles .knob {
+  position: absolute; transform: translate(-50%,-50%); width: 40px; height: 40px;
+  background: transparent; padding: 0; border: 0; cursor: ew-resize;
+  touch-action: none; pointer-events: auto;
+}
+.knob::before {
+  content: ""; display: block; width: 13px; height: 13px; border-radius: 50%;
+  background: #fffaf0; border: 2px solid #6d4229; margin: auto; box-shadow: 0 1px 3px #45270942;
+}
+.knob:focus-visible::before, .knob:hover::before, .knob:active::before { background: #f9b05b; }
+.panel { max-width: 445px; min-width: 0; width: 100%; }
+h1, h2, legend { font-family:"Songti SC","Noto Serif CJK SC",serif; }
+h1 { margin: 0 0 .3em; font-size: clamp(3.2rem, 5.4vw, 5rem); font-weight: 600; letter-spacing: .13em; line-height: 1.15; }
+fieldset { min-width: 0; margin: 0 0 1.25rem; padding: 0; border: none; }
+legend { font-weight: 600; font-size: 1.15rem; padding: 0; margin-bottom: .5rem; }
+.row, .names { display: flex; gap: .5rem; }
+.row > *, .names > * { flex: 1; min-width: 0; }
+button, input { font: inherit; color: inherit; font-size: .94rem; border-radius: 4px; }
+button {
+  background: transparent; border: 1px solid var(--line); cursor: pointer;
+  min-height: 42px; padding: 7px 3px; touch-action: manipulation;
+}
+button:disabled { opacity: .48; cursor: default; }
+button:not(:disabled):hover { border-color: var(--clay); }
+button[aria-pressed=true] { border-color: var(--clay); color: var(--clay); box-shadow: inset 0 0 0 1px var(--clay); background: #fffaf1; }
+:focus-visible { outline: 3px solid #177c7a; outline-offset: 3px; }
+#glazes button::before {
+  content: ""; display: block; margin: 0 auto 5px; width: 27px; height: 27px;
+  border-radius: 50%; background: radial-gradient(ellipse at 31% 19%, #fffd, transparent 28%), radial-gradient(ellipse at 47% 26%, transparent 23%,#32170152 89%),var(--tone);
+  box-shadow: 0 1px 2px #63402255;
+}
+.names { margin-bottom: 1.35rem; }
+label { font-size: .9rem; }
+input { width: 100%; display: block; background: transparent; border: none; border-bottom: 1px solid #ab9984; border-radius: 0; padding: .5rem 0; font-size: 1rem; }
+.primary { background: var(--clay); color: white; font-size: 1.05rem; padding: .7rem 1.1rem; border: 0; width: 100%; min-height: 50px; }
+.primary:hover { background: #7b3018; }
+.primary span { float: right; }
+#collection h2 { font-size: 2rem; overflow-wrap: anywhere; margin: 1.2rem 0 .3rem; }
+#credit { margin: 0; overflow-wrap: anywhere; }
+#summary { margin: 1.2rem 0 2rem; color: var(--faint); }
+#again { width: 100%; margin-top: .65rem; }
+#status { color: var(--clay); margin: .75rem 0 0; min-height: 1.5em; font-size: .9rem; }
+@media (max-width: 790px) {
+  header { padding: 10px 0; font-size: .73rem; }
+  header b { width: 24px; height: 24px; font-size: 17px; margin-right: .2rem; }
+  main { display: flex; flex-direction: column; gap: 1rem; padding: 1rem 0; width: min(94%, 500px); }
+  .bench { width: 100%; }
+  .scene { width: min(100%, 48vh); margin: auto; }
+  .panel { max-width: none; display: flex; flex-direction: column; }
+  h1 { font-size: 2.4rem; margin: 0 0 .5rem; }
+  #guide { margin-top: 7px; font-size: .8rem; }
+  fieldset { margin-bottom: .7rem; display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  legend { float: left; width: 3.8rem; font-size: 1rem; margin: 0; }
+  .row { gap: .3rem; }
+  button { font-size: .85rem; }
+  .names { margin-bottom: .75rem; }
+  #handles .knob { min-height: 32px; height: 32px; }
+  #collection h2 { margin-top: .5rem; }
+}
+@media (max-width: 370px) { header { font-size: .65rem; } legend { width: 3.4rem; } }
