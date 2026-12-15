@@ -1,3 +1,4 @@
+import { flowerLink, sample } from "./vase.js";
 import { shapes, glazes, center, top, height, paint, bandPosition, postcard } from "./pottery.js";
 
 const el = id => document.getElementById(id);
@@ -156,6 +157,7 @@ form.onsubmit = event => {
   cancelAnimationFrame(frame);
   paint(canvas, state);
   print = postcard(canvas, title, artist, caption);
+  el("flowers").href = flowerLink({ ...state, title, artist, stems: sample });
   el("work-title").textContent = title;
   el("credit").textContent = artist + " 作";
   el("summary").textContent = caption;

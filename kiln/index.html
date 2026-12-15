@@ -9,7 +9,7 @@
   <script type="module" src="studio.js"></script>
 </head>
 <body>
-  <header><span><b>陶</b> 作品进化室　/　第 31 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+  <header><span><b>陶</b> 作品进化室　/　第 32 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
   <main>
     <section class="bench" aria-label="陶器预览">
       <div class="scene">
@@ -41,12 +41,14 @@
           <label>落款<input id="artist" maxlength="10" placeholder="佚名" autocomplete="off"></label>
         </div>
         <button class="primary" id="fire" type="submit">烧制开窑 <span>→</span></button>
+        <a class="flower-link" href="./flowers.html">用青瓷梅瓶试插一束花 ↗</a>
       </form>
       <div id="collection" hidden>
         <h2 id="work-title"></h2>
         <p id="credit"></p>
         <p id="summary"></p>
-        <button class="primary" id="save">收藏陶器图 ↓</button>
+        <a class="primary flower-link" id="flowers" href="./flowers.html">用这件陶器插花 →</a>
+        <button id="save">收藏陶器图 ↓</button>
         <button id="again">回到工作台</button>
       </div>
       <p role="status" id="status"></p>

@@ -1,0 +1,36 @@
+main { max-width: 1010px; grid-template-columns: 1.18fr 1fr; }
+.bench { width: min(100%, 45vh); justify-self: center; }
+#bouquet { width: 100%; display: block; }
+#garden { position: absolute; inset: 0 0 58%; cursor: crosshair; }
+#garden button {
+  position: absolute; transform: translate(-50%, -50%); width: 14%; aspect-ratio: 1;
+  min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; border: 0;
+  cursor: grab; background: transparent; touch-action: none;
+}
+#garden button:active { cursor: grabbing; }
+#garden button.selected { outline: 1px dashed #77452b; outline-offset: 4px; z-index: 1; }
+#garden button:hover, #garden button:focus-visible { outline: 2px solid #75432c; outline-offset: 4px; }
+#species canvas { width: 48px; display: block; margin: 0 auto; }
+#species button { line-height: 1.4; }
+#guide { text-align: left; margin: 0 0 .85rem; }
+#share { margin-top: .65rem; width: 100%; }
+#status, #delivery, #warning { color: var(--clay); font-size: .87rem; }
+#status { margin: .65rem 0 1.35rem; }
+#delivery { margin: .4rem 0 0; min-height: 1.5em; }
+#vessel { font-size: .95rem; color: var(--faint); margin: 0 0 1.5rem; }
+h1 { margin: .3em 0 .1em; }
+.back { color: var(--faint); font-size: .9rem; }
+@media(max-width:790px) {
+  .bench { width: min(100%, 42vh); margin: auto; }
+  .scene { width: 100%; }
+  .panel { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .panel > * { grid-column: 1 / -1; }
+  .back { grid-column: 2; grid-row: 1; }
+  h1 { grid-column: 1; grid-row: 1; margin: 0; font-size: 1.95rem; }
+  #vessel { margin: .25rem 0 .6rem; }
+  #species canvas { width: 29px; }
+  #species button { padding: .2rem; }
+  #status { margin: .4rem 0 .7rem; }
+  #guide { margin-bottom: .45rem; }
+}
+#link[hidden] { display: none; }

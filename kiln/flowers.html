@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>开窑 · 瓶花</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="flowers.css">
+  <script type="module" src="flowers.js"></script>
+</head>
+<body>
+  <header><span><b>陶</b> 作品进化室　/　第 32 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+  <main>
+    <section class="bench" aria-label="插花画布">
+      <div class="scene">
+        <canvas id="bouquet" width="840" height="1440" aria-label="瓶花预览"></canvas>
+        <div id="garden" aria-label="花枝位置"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <a class="back" href="./">← 陶艺工作台</a>
+      <h1>瓶花</h1>
+      <p id="vessel"></p>
+      <p id="warning" hidden>这封花信不完整，已放上示例。可以请朋友重发链接。</p>
+      <fieldset>
+        <legend>选花材</legend>
+        <div class="row" id="species"></div>
+      </fieldset>
+      <p id="guide">选花材后点瓶口上方加一枝。拖动花头，或选中后用方向键移动。</p>
+      <div class="row" id="actions">
+        <button id="add">添一枝</button><button id="remove">取下这枝</button><button id="undo">撤回</button>
+      </div>
+      <p role="status" id="status"></p>
+      <div class="names">
+        <label>题名<input id="title" maxlength="12" placeholder="无题" autocomplete="off"></label>
+        <label>落款<input id="artist" maxlength="10" placeholder="佚名" autocomplete="off"></label>
+      </div>
+      <button id="download" class="primary">收藏瓶花画 ↓</button>
+      <button id="share">复制花信链接</button>
+      <input hidden readonly id="link" aria-label="花信链接">
+      <p id="delivery" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

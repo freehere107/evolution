@@ -94,3 +94,6 @@ input { width: 100%; display: block; background: transparent; border: none; bord
   #collection h2 { margin-top: .5rem; }
 }
 @media (max-width: 370px) { header { font-size: .65rem; } legend { width: 3.4rem; } }
+.flower-link { display: block; text-align: center; margin-top: .75rem; color: var(--clay); font-size: .93rem; }
+.flower-link.primary { color: white; font-size: 1.05rem; border-radius: 4px; text-decoration: none; }
+#save { width: 100%; margin-top: .65rem; }
