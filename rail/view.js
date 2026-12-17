@@ -120,7 +120,7 @@ export function drawMap(canvas, trip, track, wrong, train, index) {
       const [x,y]=position(...tile.ports,.5);
       dot(c,x,y,14,ivory);dot(c,x,y,11,rust);dot(c,x,y,4,ivory);
     }
-    if(i===trip.path.at(-1)){
+    if(i===trip.path.at(-1) && i%6===5){
       c.fillStyle=evergreen;
       c.fillRect(24,-36,3,36);
       c.fillRect(26,-36,18,15);
@@ -132,6 +132,7 @@ export function drawMap(canvas, trip, track, wrong, train, index) {
     }
     c.restore();
   });
+  if (!trip.path.length) return;
   const start=trip.path[0];
   if (!train) engine(c,28,Math.floor(start/6)*100+50,0);
   else {
@@ -164,4 +165,49 @@ export function saveTicket(trips,records) {
   const link=document.createElement('a');
   link.download='换轨-山谷铁路纪念票.png';
   link.href=card.toDataURL();link.click();
+}
+
+export function saveLineTicket(trip, best) {
+  const card = document.createElement('canvas');
+  card.width = 1440;
+  card.height = 840;
+  const c = card.getContext('2d');
+  c.scale(2, 2);
+  c.fillStyle = ivory;
+  c.fillRect(0, 0, 720, 420);
+  c.strokeStyle = evergreen;
+  c.lineWidth = 3;
+  c.strokeRect(18, 18, 684, 384);
+  c.fillStyle = evergreen;
+  c.fillRect(18, 18, 684, 80);
+  c.fillStyle = ivory;
+  c.font = 'bold 34px serif';
+  c.fillText(trip.name + '线', 44, 70, 515);
+  engine(c, 637, 59, 0);
+  const x = i => 68 + (i % 6) * 64;
+  const y = i => 144 + Math.floor(i / 6) * 52;
+  c.lineJoin = 'round';
+  c.lineWidth = 9;
+  c.beginPath();
+  for (const i of trip.path) c.lineTo(x(i), y(i));
+  c.stroke();
+  for (const i of [trip.path[0], ...trip.stations, trip.path.at(-1)]) {
+    dot(c, x(i), y(i), 12, rust);
+    dot(c, x(i), y(i), 6, ivory);
+  }
+  c.textAlign = 'center';
+  c.strokeStyle = c.fillStyle = rust;
+  c.beginPath();
+  c.arc(560, 225, 89, 0, Math.PI * 2);
+  c.stroke();
+  c.font = 'bold 30px serif';
+  c.fillText('专线到站', 560, 221);
+  c.font = '19px sans-serif';
+  c.fillText('最佳 ' + best + ' 次调整', 560, 256, 140);
+  c.fillStyle = evergreen;
+  c.fillText('山谷铁路　·　经停 ' + trip.stations.length + ' 站', 560, 358);
+  const link = document.createElement('a');
+  link.download = '换轨-' + trip.name + '线纪念票.png';
+  link.href = card.toDataURL();
+  link.click();
 }

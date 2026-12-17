@@ -43,3 +43,15 @@ p{margin:14px 0 20px}
   #status{min-height:3.6em;font-size:14px}
   .tools button{padding:9px}
 }
+[hidden]{display:none!important}
+.routes{display:flex;justify-content:space-between;margin-bottom:16px;font-size:15px}
+.planning button{border:1px dashed #23463666!important;background:#f9f0d233}
+.planning button:enabled{background:#fffbdbcc;color:#934221;font-size:26px}
+.planning button:enabled:empty{background:transparent}
+.planning button:enabled:hover{background:#ffe6a685}
+input{display:block;width:100%;font:inherit;color:inherit;border:1px solid #73846d;background:#fff9e9;padding:10px;border-radius:6px;margin-top:6px}
+#send{background:#b34220;color:white;flex:1}
+#send:disabled,#test:not([href]),.tools button:disabled{opacity:.55}
+#notice{font-size:14px}
+#marks,#name{overflow-wrap:anywhere}
+@media(max-width:960px){.tools button{padding:8px 6px;font-size:14px}}

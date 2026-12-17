@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换轨 · 设计山谷铁路</title>
+<link rel="stylesheet" href="rail.css">
+<script type="module" src="design.js"></script>
+</head>
+<body>
+<header><span>作品进化室　/　第 34 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <section>
+    <div class="line"><h1>铺轨</h1><span>山谷铁路</span></div>
+    <div id="map">
+      <canvas width="1200" height="1000" aria-label="自制线路图"></canvas>
+      <div id="tiles" class="planning" role="group" aria-label="设计轨道和车站"></div>
+    </div>
+    <p class="key"><span>🚂 起点</span><span>● 经停站</span><span>⚑ 终点</span></p>
+  </section>
+  <section class="desk">
+    <a href="./">← 返回三条线路</a>
+    <h2>给朋友铺一条线</h2>
+    <p>从最左列出发，点亮起点后逐格接到最右列。沿上下左右铺轨，每格只走一次。</p>
+    <div class="tools"><button id="undo">退一格</button><button id="clear">重新铺轨</button><button id="sample">载入示例</button></div>
+    <div id="status" role="status"></div>
+    <label for="title">线路名</label>
+    <input id="title" maxlength="12" value="风铃谷" autocomplete="off">
+    <p>抵达右边后点轨道设站。寄出时会自动打乱轨道，朋友需要转动铁轨接通所有车站。</p>
+    <div class="tools"><button id="send">复制挑战链接</button><a id="test">试跑挑战 ↗</a></div>
+    <p id="notice" role="status"></p>
+    <input id="link" aria-label="挑战链接" readonly hidden>
+  </section>
+</main>
+</body>
+</html>

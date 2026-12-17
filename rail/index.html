@@ -8,7 +8,7 @@
 <script type="module" src="rail.js"></script>
 </head>
 <body>
-<header><span>作品进化室　/　第 33 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<header><span>作品进化室　/　第 34 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
 <main>
   <section>
     <div class="line"><h1>换轨</h1><span>山谷铁路</span></div>
@@ -19,12 +19,14 @@
     <p class="key"><span>🚂 起点</span><span>● 经停站</span><span>⚑ 终点</span></p>
   </section>
   <section class="desk">
+    <div class="routes"><a href="./design.html">设计线路，寄给朋友 ↗</a><a id="classic" href="./" hidden>返回三条线路</a></div>
     <nav aria-label="选择车次"></nav>
     <h2 id="name"></h2>
     <p>点击轨道让它顺时针转动。接通从左到右的铁路，沿途经过所有橙色站点。</p>
     <div class="numbers"><span id="stops"></span><span id="moves"></span></div>
     <div id="status" role="status"></div>
     <div class="tools"><button id="go">发车 →</button><button id="hint">接一格</button><button id="reset">重排</button></div>
+    <p id="warning" hidden>这条线路链接不完整，请朋友重新发送。下面是三条常规线路。</p>
     <div class="ticket">
       <div class="numbers"><strong>山谷铁路纪念票</strong><span id="score"></span></div>
       <div id="marks"></div>

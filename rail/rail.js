@@ -1,4 +1,5 @@
-import { drawMap, saveTicket } from './view.js';
+import { build, offsets, readLine } from './line.js';
+import { drawMap, saveTicket, saveLineTicket } from './view.js';
 
 const trips = [
   { name: '鹿溪', path: [12,13,7,8,9,15,16,17], stations: [8], twists: [13,9,16] },
@@ -7,7 +8,17 @@ const trips = [
 ];
 const el = id => document.getElementById(id);
 const canvas = document.querySelector('canvas');
-const offsets = [-6,1,6,-1];
+const custom = readLine(location.hash);
+let best = null;
+if (custom) {
+  document.querySelector('nav').hidden = true;
+  el('classic').hidden = false;
+  document.querySelector('.ticket strong').textContent = '专线纪念票';
+  document.title = custom.name + '线 · 换轨';
+} else if (location.hash.startsWith('#line1')) {
+  el('warning').hidden = false;
+}
+window.addEventListener('hashchange', () => location.reload());
 const directions = ['上','右','下','左'];
 const key = 'valley-rail-v1';
 const records = trips.map((trip, i) => {
@@ -25,22 +36,9 @@ const tiles = Array.from({length:30}, (_,i) => {
   return button;
 });
 
-function build(trip) {
-  const track = Array(30).fill(null);
-  trip.path.forEach((cell,i,path) => {
-    const entry = i === 0 ? 3 : offsets.indexOf(path[i-1]-cell);
-    const exit = i === path.length-1 ? 1 : offsets.indexOf(path[i+1]-cell);
-    const twist = trip.twists.includes(cell) ? (cell % 3 + 1) : 0;
-    const straight = (exit+2)%4 === entry;
-    const spin = straight && twist ? 1 : twist;
-    track[cell] = { ports: [(entry+spin)%4,(exit+spin)%4], home:[entry,exit] };
-  });
-  return track;
-}
-
 function load(i) {
   current=i;
-  trip=trips[i];
+  trip=custom || trips[i];
   track=build(trip);
   moves=0;
   busy=arrived=false;
@@ -109,10 +107,17 @@ function update() {
   }
   el('moves').textContent='调整 '+moves+' 次';
   el('stops').textContent='经停 '+trip.stations.length+' 站';
-  el('go').textContent=busy?'行驶中…':arrived?(current<2?'下一程 →':'再走一遍'):'发车 →';
+  const nextLabel = custom || current === trips.length - 1 ? '再走一遍' : '下一程 →';
+  el('go').textContent = busy ? '行驶中…' : arrived ? nextLabel : '发车 →';
   el('go').disabled=el('reset').disabled=busy;
   el('hint').disabled=busy || arrived;
   for (const btn of document.querySelector('nav').children) btn.disabled=busy;
+  if (custom) {
+    el('save').disabled = !best;
+    el('score').textContent = best ? '最佳 ' + best + ' 次' : '待到站';
+    el('marks').textContent = best ? '已抵达 ' + trip.name + '，可以保存车票。' : '经过所有橙色站点，到站后领取。';
+    return;
+  }
   el('save').disabled=!records.some(Boolean);
   el('score').textContent=records.filter(Boolean).length+' / 3';
   el('marks').replaceChildren(...trips.map((t,i)=>{
@@ -127,7 +132,7 @@ function update() {
 }
 
 function depart() {
-  if (arrived) return load((current+1)%3);
+  if (arrived) return load(custom ? 0 : (current+1)%3);
   busy=true;
   wrong=null;
   const {route,fault,missed}=trace();
@@ -152,9 +157,14 @@ function depart() {
     } else {
       arrived=true;
       train={...route.at(-1),t:.54};
-      records[current]=Math.min(records[current] || Infinity,moves);
-      try { localStorage.setItem(key+current,records[current]); } catch {}
-      el('status').textContent=records.every(Boolean)?'三站印章已集齐！可以保存全程纪念票。':trip.name+'到站，纪念票已盖章。';
+      if (custom) {
+        best = Math.min(best ?? Infinity, moves);
+        el('status').textContent = trip.name + '到站，专线纪念票已盖章。';
+      } else {
+        records[current]=Math.min(records[current] || Infinity,moves);
+        try { localStorage.setItem(key+current,records[current]); } catch {}
+        el('status').textContent=records.every(Boolean)?'三站印章已集齐！可以保存全程纪念票。':trip.name+'到站，纪念票已盖章。';
+      }
     }
     update();
   }
@@ -170,5 +180,5 @@ trips.forEach((trip,i)=>{
 el('go').onclick=depart;
 el('hint').onclick=hint;
 el('reset').onclick=()=>load(current);
-el('save').onclick=()=>saveTicket(trips,records);
+el('save').onclick=()=>custom ? saveLineTicket(custom, best) : saveTicket(trips, records);
 load(0);
