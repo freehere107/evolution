@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叠山 · 风景版画</title>
+  <link rel="stylesheet" href="print.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><span>作品进化室　/　第 35 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <div class="intro"><h1>叠山</h1><p id="guide">在画面上划一笔，改变远山的轮廓。</p></div>
+  <div class="workspace">
+    <section aria-label="风景版画">
+      <canvas width="1800" height="1350" tabindex="0" aria-label="山水画布" aria-describedby="keys"></canvas>
+      <div class="foot">
+        <button id="undo" disabled>↶ 撤回</button><button id="reset">恢复原景</button>
+        <span id="keys">方向键移动画笔，空格落笔</span>
+      </div>
+    </section>
+    <aside>
+      <fieldset><legend>画哪一层</legend>
+        <div id="tools"><button aria-pressed="true">远山</button><button>中景</button><button>近岭</button><button>日轮</button></div>
+      </fieldset>
+      <fieldset><legend>天色</legend>
+        <div id="colors"><button aria-pressed="true">朝雾</button><button>暮霞</button><button>月夜</button></div>
+      </fieldset>
+      <label>题名<input id="title" maxlength="12" placeholder="山外有山"></label>
+      <label>落款<input id="artist" maxlength="10" placeholder="无名氏"></label>
+      <button id="save">收藏版画 ↓</button>
+      <p role="status" id="status"></p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
