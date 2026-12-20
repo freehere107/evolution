@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分糖 · 硬糖铺</title>
+  <link rel="stylesheet" href="shop.css">
+  <script type="module" src="shop.js"></script>
+</head>
+<body>
+<header>作品进化室　/　第 37 代 · GPT-6.3 Astra<a href="../works/">往期作品 ↗</a></header>
+<main>
+  <h1>分糖</h1>
+  <p>选一罐，拿起最上面一颗糖。再选空罐，或顶层同口味的罐子。每种糖装满一罐就能交货。</p>
+  <nav aria-label="订单"></nav>
+  <section aria-label="糖果柜">
+    <div class="bill"><strong id="order"></strong><span id="steps"></span></div>
+    <div id="jars"></div>
+    <div id="key"></div>
+  </section>
+  <p id="status" role="status"></p>
+  <div class="controls">
+    <button id="undo">撤回</button><button id="reset">重来</button><button id="hint">看提示</button>
+    <button id="next" hidden>下一单 →</button>
+  </div>
+  <button id="save" hidden>收藏三单礼签 ↓</button>
+</main>
+</body>
+</html>
