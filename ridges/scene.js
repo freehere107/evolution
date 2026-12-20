@@ -6,7 +6,7 @@ export const palettes = [
 export const left = 34, right = 866;
 export const bounds = [[108,287],[245,395],[361,524]];
 
-function randomSource(seed) {
+export function randomSource(seed) {
   return () => {
     seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -72,8 +72,7 @@ function mountain(ctx,row,layer,color) {
   }
 }
 
-export function render(ctx,state,title,artist) {
-  const colors = palettes[state.palette];
+export function render(ctx,state,title,artist,colors = palettes[state.palette],decorate) {
   ctx.setTransform(2,0,0,2,0,0);
   ctx.fillStyle='#fbf5e5';
   ctx.fillRect(0,0,900,675);
@@ -108,6 +107,7 @@ export function render(ctx,state,title,artist) {
     ctx.stroke();
   }
   state.rows.forEach((row,i)=>mountain(ctx,row,i,colors[i+3]));
+  if (decorate) decorate(ctx);
   ctx.restore();
   ctx.fillStyle='#203d37';
   ctx.font='600 34px "Songti SC",serif';

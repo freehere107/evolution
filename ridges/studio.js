@@ -1,6 +1,7 @@
+import { seasonalPrint } from './seasons.js';
 import {original, render, bounds, left, right} from './scene.js';
 
-const canvas=document.querySelector('canvas');
+const canvas=document.querySelector('.workspace canvas');
 const ctx=canvas.getContext('2d');
 const el=id=>document.getElementById(id);
 const tools=[...el('tools').children];
@@ -140,3 +141,41 @@ el('save').onclick=()=>{
   el('status').textContent='已生成 1800 × 1350 的风景版画。';
 };
 paint();
+
+
+const seasons = [...document.querySelectorAll('.choices button')];
+const workspace = document.querySelector('.workspace');
+function showSeason(index) {
+  const label = index ? seasons[index].textContent + '景' : '四季屏风';
+  seasonalPrint(el('print'), state, el('title').value.trim(), el('artist').value.trim(), index);
+  seasons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+  el('collect').textContent = '收藏' + label + ' ↓';
+  el('print').setAttribute('aria-label', label);
+  el('result').textContent = '';
+}
+seasons.forEach((button, i) => button.onclick = () => showSeason(i));
+
+el('fold').onclick = () => {
+  if (drag) return;
+  workspace.hidden = true;
+  el('gallery').hidden = false;
+  el('guide').textContent = '点选季节，展开整幅山景。';
+  showSeason(0);
+  seasons[0].focus({preventScroll: true});
+  document.querySelector('main').scrollIntoView();
+};
+el('edit').onclick = () => {
+  el('gallery').hidden = true;
+  workspace.hidden = false;
+  tools[layer].click();
+  el('fold').focus({preventScroll: true});
+  document.querySelector('main').scrollIntoView();
+};
+el('collect').onclick = () => {
+  const link = document.createElement('a');
+  const label = el('print').getAttribute('aria-label');
+  link.download = (el('title').value.trim() || '山外有山') + '-' + label + '.png';
+  link.href = el('print').toDataURL();
+  link.click();
+  el('result').textContent = '已生成 1800 × 1350 的' + label + '。';
+};

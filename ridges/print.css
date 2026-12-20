@@ -37,3 +37,14 @@ input { display:block; width:100%; padding:.5rem 0; border:0; border-bottom:1px 
   label { min-width:0 }
 }
 @media(pointer:coarse) { #keys { display:none } }
+[hidden] { display:none !important }
+#fold,#collect { color:#fff8e6; background:#214b44; padding:.8em }
+#gallery { max-width: min(100%, 95vh); margin:0 auto 2rem }
+#print { cursor:default; touch-action:auto }
+.choices,.actions { display:flex; gap:8px; margin-top:16px }
+.choices button,.actions button { flex:1 }
+#result { min-height:1.5em; margin-top:8px }
+body:has(#gallery:not([hidden])) .intro { max-width:95vh; margin:16px auto }
+@media(max-width:480px) {
+  .actions button { font-size:14px }
+}
