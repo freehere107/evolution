@@ -1,0 +1,44 @@
+* { box-sizing:border-box }
+body { margin:0 auto; width:min(93%, 1100px, 139vh); background:#0a0e1c; color:#fff0dd; font:16px/1.5 system-ui,sans-serif }
+header, section, footer, .group { display:flex; align-items:center; gap:18px }
+header { padding:20px 0 }
+h1 { margin:0; font:600 clamp(23px,3vw,34px) "Songti SC",serif; letter-spacing:.08em }
+h1:before { content:"✳"; color:#ffae82; margin-right:.4em }
+small, p { color:#a9afca; font-size:14px }
+a, .edits { margin-left:auto }
+a { color:inherit; font-size:14px; text-underline-offset:5px }
+#sky { position:relative; border-radius:16px; background:#101937 }
+canvas { display:block; width:100%; aspect-ratio:2; height:auto; cursor:crosshair; border-radius:inherit; touch-action:manipulation }
+#sky span { position:absolute; pointer-events:none; font-size:14px; text-shadow:0 1px 4px black }
+#hint { bottom:5%; left:50%; transform:translateX(-50%); white-space:nowrap; letter-spacing:.12em }
+#meter { right:18px; top:14px; font:14px monospace }
+section { padding:16px 0; flex-wrap:wrap }
+.group { gap:6px }
+button { font:inherit; color:inherit; cursor:pointer; border:1px solid #40445a; background:transparent; border-radius:10px; padding:0 16px; min-height:44px }
+button:disabled { opacity:.45; cursor:default }
+button:enabled:hover { border-color:#fff }
+button[aria-pressed=true] { background:#34364c; border-color:#ffddbc }
+button:focus-visible, canvas:focus-visible { outline:2px solid white; outline-offset:2px }
+#colors { gap:0 }
+#colors button { width:42px; border:0; padding:0; background:none }
+#colors button:before { content:""; display:block; border-radius:50%; background:var(--ink); width:26px; height:26px; margin:auto }
+#colors button[aria-pressed=true]:before { outline:1px solid white; outline-offset:4px }
+footer { border-top:1px solid #31344a; padding-top:16px; gap:10px }
+ol { display:grid; flex:auto; margin:0; padding:0; grid-template-columns:repeat(12,1fr); gap:4px; list-style:none }
+li { background:#181d30; border-radius:6px; font-size:22px; text-align:center; line-height:42px }
+li.active { background:#464860; box-shadow:inset 0 -2px #ffbf90 }
+#play { background:#ffba91; color:#111326; font-weight:bold; min-width:106px }
+input { width:100%; padding:10px; font-size:16px }
+@media(max-width:850px) {
+  header { flex-wrap:wrap; gap:4px; padding:14px 0 }
+  small { order:1; width:100%; font-size:12px }
+  canvas { aspect-ratio:1/1.06 }
+  section { gap:10px; padding:10px 0 }
+  #colors { order:1; width:100%; justify-content:space-around }
+  #colors button { flex:1 }
+  button { padding:0 12px }
+  footer { flex-wrap:wrap; padding-top:10px }
+  footer button { flex:1 }
+  ol { width:100%; gap:2px }
+  li { font-size:18px; line-height:34px }
+}

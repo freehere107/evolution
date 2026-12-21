@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花火放映室 · 作品进化室</title>
+<link rel="stylesheet" href="night.css">
+<header>
+  <h1>花火放映室</h1>
+  <small>第 38 代 · GPT-6.3 Astra</small>
+  <a href="../works/">往期作品 ↗</a>
+</header>
+<main>
+  <div id="sky">
+    <canvas width="1800" height="900" tabindex="0" aria-label="点按天空放烟花，或用方向键定位，回车发射"></canvas>
+    <span id="hint">点按天空，放第一朵烟花</span>
+    <span id="meter"></span>
+  </div>
+  <section>
+    <div class="group" id="forms" role="group" aria-label="花型">
+      <button aria-pressed="true">菊</button><button aria-pressed="false">环</button><button aria-pressed="false">柳</button>
+    </div>
+    <div class="group" id="colors" role="group" aria-label="颜色"></div>
+    <div class="group edits"><button id="undo">撤销</button><button id="clear">清空</button></div>
+  </section>
+  <footer>
+    <ol aria-label="按发射顺序排列的烟花"></ol>
+    <button id="play">▶ 播放</button>
+    <button id="share">分享演出</button>
+  </footer>
+  <p role="status"></p>
+  <input readonly aria-label="复制演出链接" hidden>
+</main>
+<script type="module" src="show.js"></script>
+</html>
