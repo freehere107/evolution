@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游莲 · 作品进化室</title>
+<link rel="stylesheet" href="pond.css">
+<header><span>第 39 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <section>
+    <h1>游莲<small>一笔游塘</small></h1>
+    <p>点上下左右相邻的莲叶，让锦鲤游遍全池。每片只过一次，游过就开花。</p>
+    <nav aria-label="选池"></nav>
+  </section>
+  <div id="pond">
+    <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+    <div id="leaves" role="group" aria-label="莲池，方向键也可游动"></div>
+  </div>
+  <footer>
+    <div id="line"><strong></strong><span id="count"></span></div>
+    <p role="status"></p>
+    <div class="tools">
+      <button id="undo">退一步</button>
+      <button id="reset">重来</button>
+      <button id="hint">提示</button>
+      <button id="next" hidden>下一池 →</button>
+      <button id="save" hidden>收藏纪念画</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="pond.js"></script>
+</html>
