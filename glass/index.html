@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彩窗 · 作品进化室</title>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><span>第 40 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <section>
+    <h1>彩窗 <small>玫瑰窗工坊</small></h1>
+    <p>选一块彩玻，点窗上的花纹染色。八向联染会同时点亮一圈。</p>
+  </section>
+  <figure>
+    <svg width="1800" height="1800" xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800" aria-label="玫瑰窗，方向键选玻璃，回车染色">
+      <defs>
+        <radialGradient id="sky"><stop stop-color="#317575"/><stop offset="1" stop-color="#081c29"/></radialGradient>
+        <linearGradient id="glint" x2="0.8" y2="1">
+          <stop stop-color="#fff" stop-opacity=".44"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".48" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#130d42" stop-opacity=".23"/>
+        </linearGradient>
+        <pattern id="grain" width="37" height="41" patternUnits="userSpaceOnUse"/>
+      </defs>
+      <rect x="-400" y="-400" width="800" height="800" fill="url(#sky)"/>
+      <g id="frame" fill="none" stroke="#dba968"/>
+      <g id="panes" stroke="#0c1e28" stroke-width="5" stroke-linejoin="round"/>
+      <circle r="344" fill="url(#grain)" pointer-events="none"/>
+      <text y="382" text-anchor="middle" font-family="serif" font-size="22" fill="#ffdfac">玫瑰窗</text>
+    </svg>
+  </figure>
+  <aside>
+    <div id="colors" role="group" aria-label="玻璃颜色"></div>
+    <div id="modes"><button aria-pressed="true">八向联染</button><button aria-pressed="false">单片染色</button></div>
+    <div id="tools"><button id="sun" aria-pressed="false">晨光 ⇄ 暮色</button><button id="undo">撤销</button><button id="reset">还原</button></div>
+    <div id="finish"><input maxlength="16" aria-label="落款" placeholder="写下落款（可选）"><button id="save">收藏透光画 ↓</button></div>
+    <p role="status"></p>
+  </aside>
+</main>
+</body>
+</html>
