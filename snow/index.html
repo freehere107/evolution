@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>掌心雪 · 作品进化室</title>
+<link rel="stylesheet" href="snow.css">
+<script type="module" src="snow.js"></script>
+</head>
+<body>
+<header><span>第 41 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <div class="intro">
+    <h1>掌心雪</h1>
+    <p>选一处落雪的地方，写张冬日明信片。</p>
+  </div>
+  <button id="globe" aria-label="轻摇水晶球"><canvas width="1600" height="1800"></canvas></button>
+  <section>
+    <div id="scenes" role="group" aria-label="雪景">
+      <button>山村</button><button>松林</button><button>灯塔</button>
+    </div>
+    <label>写给收信人的话<input maxlength="22" placeholder="愿你今冬，灯暖雪轻"></label>
+    <button id="shake">✧　摇一摇</button>
+    <div><button id="save">保存明信片 ↓</button><button id="share">分享雪景 ↗</button></div>
+    <p role="status"></p>
+    <textarea readonly hidden aria-label="手动复制分享链接"></textarea>
+  </section>
+</main>
+</body>
+</html>
