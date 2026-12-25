@@ -1,0 +1,36 @@
+* { box-sizing:border-box }
+body { width:min(92%,980px); margin:auto; background:#101f35; color:#ffedca; font:16px/1.6 system-ui,sans-serif }
+header,#line,nav,.tools { display:flex; justify-content:space-between; align-items:center; gap:8px }
+header { border-bottom:1px solid #43516a; padding:18px 0; font-size:14px }
+a { color:inherit; text-underline-offset:4px }
+main { margin:6vh auto; display:grid; grid-template-columns:56% 38%; gap:0 6% }
+section { align-self:end }
+h1 { margin:0; font:700 74px/1.1 "Songti SC",serif; letter-spacing:.1em }
+p { color:#c8daed }
+nav { padding-bottom:24px; margin:24px 0; border-bottom:1px solid #43516a }
+button { min-width:0; flex:1; min-height:44px; border-radius:8px; border:1px solid #6b7d96; background:none; font:inherit; color:inherit; cursor:pointer; padding:0 4px; touch-action:manipulation }
+button:disabled { opacity:.44; cursor:default }
+button:hover:enabled { border-color:#fff }
+button:focus-visible { outline:3px solid white; outline-offset:2px }
+[aria-current=true],#hint,#next,#save { background:#ffc168; border-color:transparent; color:#271a29; font-weight:bold }
+#next,#save { flex:1.5 }
+#street { position:relative; align-self:center; grid-area:1/1/3/2; border-radius:45% 45% 18px 18px / 14% 14% 18px 18px; overflow:hidden }
+canvas { width:100%; display:block }
+#windows { position:absolute; inset:20% 18% 20%; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,1fr) }
+#windows button { border:none; min-height:0; position:relative }
+#windows button:focus-visible { outline-offset:-4px }
+#windows button.tip { outline:4px solid #4bffde; outline-offset:-4px }
+@media(hover:hover){ #windows button:hover { background:#fff2 } }
+strong { font:600 26px serif }
+[role=status] { min-height:3.2em; color:#ffcf8a }
+@media(max-width:800px){
+  main { display:block; margin:12px 0 }
+  body { max-width:450px }
+  header { padding:10px 0; font-size:13px }
+  section { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center }
+  h1 { font-size:clamp(25px,8vw,36px) }
+  nav { margin:0; padding:0; border:0; grid-column:1/-1 }
+  p { margin:0; font-size:14px }
+  #street { margin:12px 0 }
+  [role=status] { min-height:1.6em; margin:8px 0 }
+}

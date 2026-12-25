@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亮灯夜 · 作品进化室</title>
+<link rel="stylesheet" href="night.css">
+<script type="module" src="night.js"></script>
+</head>
+<body>
+<header><span>第 42 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <section>
+    <h1>亮灯夜</h1>
+    <p>点一扇窗，它和上下左右的窗都会切换亮灭。让整栋楼亮起来。</p>
+    <nav aria-label="选楼"></nav>
+  </section>
+  <div id="street">
+    <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+    <div id="windows" role="group" aria-label="公寓窗户"></div>
+  </div>
+  <footer>
+    <div id="line"><strong></strong><span id="score"></span></div>
+    <p role="status"></p>
+    <div class="tools">
+      <button id="undo">撤销</button><button id="reset">重来</button>
+      <button id="hint">提示</button><button id="next" hidden>下一栋 →</button>
+      <button id="save" hidden>收藏街景 ↓</button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
