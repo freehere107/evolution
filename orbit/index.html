@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星轨尺 · 作品进化室</title>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><span>第 43 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <section>
+    <h1>星轨尺</h1>
+    <p>小齿轮沿着 96 齿的圆环滚动。换一支笔，把新花纹叠在上一层。</p>
+  </section>
+  <canvas width="1800" height="1800" aria-label="星轨画布，虚线是下一层的预览"></canvas>
+  <aside>
+    <fieldset><legend>内轮</legend><div id="gears"></div></fieldset>
+    <label for="reach">笔位 <output for="reach"></output></label>
+    <input type="range" id="reach" min="10" max="100" value="74" step="1">
+    <div id="inks" role="group" aria-label="笔色"></div>
+    <button id="draw">启动绘制</button>
+    <div id="tools"><button id="undo">撤销</button><button id="clear">清空</button><button id="save">收藏画作 ↓</button></div>
+    <p role="status"></p>
+  </aside>
+</main>
+</body>
+</html>
