@@ -1,0 +1,110 @@
+*{box-sizing:border-box}
+:root{--ink:#163936;--dim:#516b65;--line:#d4ddd7;--paper:#fff;--teal:#116251;--mint:#c4ecd9;--orange:#d74613;--label:274px;--cell:52px}
+body{background:#f4f6f2;color:var(--ink);margin:auto;width:min(94%,1220px);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,h1,.heading,.bar,.date,label,.key,.row,.label,.hours,.strip,#slots,h3,#selection>div,#results button,#suggestions button{display:flex;align-items:center}
+header{border-bottom:1px solid var(--line);padding:18px 0;gap:20px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;gap:10px;letter-spacing:.08em}
+header span,footer,#help,#explain{color:var(--dim);font-size:13px}
+a{color:inherit;margin-left:auto;text-underline-offset:4px}
+.heading,#results button,#suggestions button,h3{justify-content:space-between}
+.heading{margin:28px 0 18px;gap:12px}
+h2{font-size:clamp(23px,3vw,32px);letter-spacing:.02em}
+h3{font-size:18px;gap:8px}
+input,button,select,textarea{border:1px solid var(--line);border-radius:7px;min-height:40px;background:white;color:inherit;font:inherit;padding:6px 12px;min-width:0}
+button,select{cursor:pointer}
+button:enabled:hover{background:#e6f1e9}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+#picker{position:relative;width:290px;max-width:100%;z-index:4}
+#search,#copy{background:var(--teal);color:white;border-color:var(--teal)}
+#search{font-size:16px;width:100%;height:44px}
+#search::placeholder{color:#fff;opacity:1}
+#results{position:absolute;top:calc(100% + 5px);width:100%;background:white;border:1px solid var(--line);border-radius:10px;max-height:305px;overflow:auto;box-shadow:0 16px 40px #04352422;padding:6px}
+#results button{border:none;width:100%;text-align:left;gap:6px;overflow-wrap:anywhere}
+#results small{color:var(--dim);font-size:11px}
+section{background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+.bar{gap:10px;flex-wrap:wrap;padding:16px}
+.date{border:1px solid var(--line);border-radius:7px}
+.date>*{border:none;min-height:38px;padding:0 7px}
+.date button{width:35px;font-size:23px}
+label{gap:10px;margin-left:8px}
+.key{gap:6px;font-size:13px}
+.key:first-of-type{margin-left:auto}
+.key:before{content:'';width:13px;height:13px;border-radius:3px;background:var(--mint)}
+.key.off:before{background:#e8eeef}
+#scroll{overflow:auto;scrollbar-color:#b6c6c1 transparent}
+#grid{width:max-content}
+#axis,.label{width:var(--label);position:sticky;left:0;z-index:2;flex:none;background:white;box-shadow:6px 0 12px #123d2a0d}
+#axis{padding:12px 16px;font-size:13px;color:var(--dim);height:44px}
+.row{border-block-start:1px solid var(--line)}
+#slots,.strip{position:relative}
+#slots button,.strip button{font-size:12px;width:var(--cell);padding:0;border:0;border-radius:0;background:#eff3f4;color:#55696d;height:44px;border-left:2px solid white}
+#axis,#slots button{background:#f8faf7}
+#slots button:nth-child(odd){font-weight:750}
+#slots button:nth-child(even){color:#627773}
+.strip button{height:56px}
+.strip button.on{background:var(--mint);color:#12513d}
+.strip button:hover,#slots button:hover{box-shadow:inset 0 0 0 2px #365c52}
+#grid button.active{background:#ffddbc;color:#7b2704}
+#grid button[aria-pressed=true]{background:var(--orange);color:white}
+.label{padding:10px 16px;justify-content:space-between;min-height:93px}
+.identity{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px;min-width:0}
+.identity .anchor{min-height:34px;padding:0;text-align:left;font-weight:700;border:none;border-radius:0;text-decoration:underline dotted #849b94;text-underline-offset:4px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.identity .remove{min-height:34px;border:0;font-size:19px;color:#697573;padding:0;width:27px}
+.identity small,.moment small{color:var(--dim);font-size:11px}
+.hours{grid-column:1/-1;gap:4px}
+.hours select{font-size:13px;min-height:32px;padding:2px 4px;background:#fafbf9}
+.moment{text-align:right;flex:none}
+.moment b{display:block;font-size:23px;letter-spacing:-.03em}
+.moment small{white-space:nowrap}
+.warning,.warning small{color:#ae400e}
+#help{padding:12px 16px;border-top:1px solid var(--line)}
+.bottom{display:grid;grid-template-columns:2fr 3fr;margin-top:16px;gap:16px}
+.bottom section{padding:20px}
+#explain{margin:8px 0 12px}
+#suggestions button{width:100%;margin-top:5px;gap:10px;font-size:14px;text-align:left;font-weight:600}
+#suggestions button[aria-pressed=true]{background:#e5f7ed;border-color:#208266}
+#suggestions span,#count{font-size:13px;font-weight:500}
+#invite{width:100%;font:14px/1.8 ui-monospace,monospace;background:#f6f8f6;min-height:122px;resize:vertical;margin:12px 0 8px}
+#copy{padding:8px 19px;font-weight:600}
+#copy:hover{background:#083f35}
+[role=status]{font-size:13px;margin-left:12px}
+footer{padding:18px 0 30px}
+@media(max-width:850px){
+ .bottom{grid-template-columns:1fr}
+ .bar{gap:8px}
+}
+@media(max-width:660px){
+ :root{--label:150px;--cell:47px}
+ body{width:94%;font-size:14px}
+ header{padding:11px 0;gap:9px}
+ h1{font-size:18px;gap:4px}
+ header span,header a{font-size:11px}
+ svg{width:26px;height:26px}
+ .heading{margin:16px 0 10px;align-items:stretch;flex-direction:column;gap:8px}
+ #picker{width:100%}
+ #search{height:40px}
+ .bar{padding:9px;gap:5px}
+ .date{flex:1;justify-content:space-between}
+ .date input{width:132px}
+ label{margin:0;gap:4px}
+ label select,#today{padding:3px 7px}
+ .key{font-size:11px;gap:3px}
+ .key:before{width:10px;height:10px}
+ #axis{padding:12px 6px;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .label{display:block;padding:6px;min-height:94px}
+ .identity{gap:2px;grid-template-columns:1fr auto auto}
+ .identity .anchor{font-size:14px}
+ .identity .remove{width:22px;font-size:18px}
+ .identity small{font-size:10px}
+ .hours{gap:2px}
+ .hours select{width:61px;padding:1px;font-size:12px}
+ .moment{display:flex;justify-content:space-between;align-items:center}
+ .moment b{font-size:16px}
+ .bottom{gap:10px;margin-top:10px}
+ .bottom section{padding:14px}
+ #help{padding:10px;font-size:12px}
+ #invite{height:auto;min-height:192px;font-size:13px;line-height:1.6}
+}
+#suggestions span{flex:none}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会合 · 跨时区会议规划</title>
+<link rel="stylesheet" href="plan.css">
+<script type="module" src="plan.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke-width="4" aria-hidden="true">
+    <circle cx="15" cy="20" r="12" stroke="#116251"/><circle cx="25" cy="20" r="12" stroke="#ee5829"/>
+    <path d="M15 13v7l5 3" stroke="#116251" stroke-width="2.5"/>
+  </svg>会合</h1>
+  <span>第 44 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a>
+</header>
+<main>
+ <div class="heading">
+   <h2>跨时区会议规划</h2>
+   <div id="picker">
+     <input type="search" id="search" placeholder="＋ 搜索城市或时区" aria-label="搜索城市或时区" autocomplete="off" maxlength="64">
+     <div id="results" hidden></div>
+   </div>
+ </div>
+ <section id="board" aria-label="工作时间对照">
+   <div class="bar">
+     <div class="date">
+       <button id="prev" aria-label="前一天">‹</button>
+       <input id="date" type="date" min="2000-01-01" max="2099-12-31" aria-label="基准城市日期" required>
+       <button id="next" aria-label="后一天">›</button>
+     </div>
+     <button id="today">今天</button>
+     <label>时长 <select id="duration"><option value="30">30 分钟</option><option value="60" selected>60 分钟</option><option value="90">90 分钟</option><option value="120">120 分钟</option></select></label>
+     <span class="key">工作时间</span><span class="key off">休息时间</span>
+   </div>
+   <div id="scroll"><div id="grid">
+     <div class="row"><div id="axis"></div><div id="slots"></div></div>
+     <div id="cities"></div>
+   </div></div>
+   <p id="help">点城市名切换基准，点时间格选开始时间，横滑看全天。结束早于开始表示跨夜，起止相同表示全天。</p>
+ </section>
+ <div class="bottom">
+   <section id="options">
+     <h3>推荐时段</h3>
+     <p id="explain"></p>
+     <div id="suggestions"></div>
+   </section>
+   <section id="selection">
+     <h3>会议邀请 <span id="count"></span></h3>
+     <textarea readonly rows="4" id="invite" aria-label="邀请正文"></textarea>
+     <div><button id="copy">复制邀请</button><span role="status"></span></div>
+   </section>
+ </div>
+ <footer>按每天的工作时间估算，不检查个人日历。<span id="storage"></span></footer>
+</main>
+</body>
+</html>
