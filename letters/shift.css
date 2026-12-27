@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f0e4c8;background:radial-gradient(ellipse at top,#28484a,transparent 70%),#0e262b;font:16px/1.6 system-ui,sans-serif}
+body.dawn{background:linear-gradient(#88432d,#32464a 58%,#10262a)}
+header,footer,.mast,.post,nav,#review{display:flex;align-items:center;justify-content:space-between}
+header,main{width:min(92%,720px);margin:auto}
+header{padding:17px 0;font-size:13px;border-bottom:1px solid #ebd7b34a}
+a{color:inherit;text-underline-offset:4px}
+.mast{padding-top:26px}
+small{font-size:13px;letter-spacing:.13em}
+h1,h2,#letter{font-family:"Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:clamp(36px,7vw,62px);letter-spacing:.1em;line-height:1.28;margin:5px 0 0}
+time{font:clamp(26px,5vw,42px) monospace;letter-spacing:.05em;color:#fbc37c;border:1px solid #dad7bc54;padding:6px 10px;background:#05242773;border-radius:4px}
+.intro{margin:8px 0 17px;color:#f4e9d6;font-size:15px}
+button,summary{cursor:pointer;font:inherit;min-height:44px}
+button{color:inherit;border:none;background:none;padding:0}
+nav{gap:4px;margin-bottom:12px}
+nav button{font:15px monospace;border-top:2px solid #91a39e;flex:1}
+nav button:disabled{color:#a4b8b7;border-color:#566d70;cursor:default}
+nav button[aria-current=step]{color:#ffcc86;border-color:currentColor;background:#ffc16712}
+article{color:#28251c;position:relative;background:linear-gradient(100deg,#f3e5c6,#fff8e5 56%,#f1e3c6);padding:26px clamp(18px,6vw,52px) 34px;box-shadow:0 16px 36px #0004;outline:none}
+article:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-55deg,#a44531 0 16px,transparent 16px 24px,#2a5a60 24px 40px,transparent 40px 48px)}
+.post{gap:8px;color:#665435}
+#stamp{transform:rotate(-6deg);color:#9b3525;border:3px double;padding:2px 8px;font-size:14px;letter-spacing:.1em;flex:none}
+#letter{font-size:18px;line-height:1.85}
+#letter p{margin:.65em 0}
+#letter .signed{text-align:right;color:#654331}
+h2{font-size:28px;margin:12px 0}
+details{border-block:1px dashed #99876a;margin:18px 0;font-size:14px;color:#664933}
+summary{line-height:44px}
+.inventory{display:flex;align-items:center;gap:20px;padding:4px 0 15px}
+svg{width:28%;flex:none;transform:rotate(-4deg)}
+.inventory p{margin:0}
+#choices{display:grid;gap:9px}
+#choices button,#review button,#restart{background:#1d4946;color:#fff4da;padding:11px 16px;text-align:left}
+#choices button:before{content:'↳';margin-right:11px;color:#fbc37c}
+#choices button:hover,#review button:hover,#restart:hover{background:#973c2a}
+#review{gap:8px}
+#review[hidden]{display:none}
+#review #resume{background:none;color:#275553;text-decoration:underline}
+footer{font-size:12px;color:#becac1;gap:10px;padding:18px 0 40px}
+footer span+span{flex:none}
+:focus-visible{outline:3px solid #ed9c40;outline-offset:2px}
+@media(max-width:520px){
+  .mast{padding-top:16px}
+  .intro{font-size:14px}
+  #letter{font-size:16px}
+  article{padding-block:20px}
+  small{font-size:12px;letter-spacing:.04em}
+  #choices button{font-size:15px;padding:10px}
+  nav button{font-size:13px}
+  footer{align-items:start}
+  .inventory{gap:12px}
+}

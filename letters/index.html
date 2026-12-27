@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>末班来信 · 北汀渡口</title>
+<link rel="stylesheet" href="shift.css">
+<script type="module" src="shift.js"></script>
+</head>
+<body>
+<header><span>第 45 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+  <div class="mast">
+    <div><small>北汀渡口　/　失物招领处</small><h1>末班来信</h1></div>
+    <time></time>
+  </div>
+  <p class="intro">明早六点，渡口停运。你值最后一班夜岗。<br>柜台里还有一盘磁带，两个人都说是自己的。</p>
+  <nav id="history" aria-label="值班记录，选择时间翻看旧信"></nav>
+  <article tabindex="-1" aria-live="polite">
+    <div class="post"><small id="source"></small><b id="stamp"></b></div>
+    <div id="letter"></div>
+    <details id="evidence">
+      <summary>验看物证　·　失物 017 号</summary>
+      <div class="inventory">
+        <svg viewBox="0 0 160 100" aria-hidden="true">
+          <rect x="1" y="1" width="158" height="98" rx="6" fill="#283735"/>
+          <rect x="11" y="11" width="138" height="59" rx="4" fill="#dec897"/>
+          <path d="M11 33H149V61H11Z" fill="#b64128"/>
+          <rect x="27" y="36" width="106" height="22" rx="11" fill="#253433"/>
+          <path d="M56 41H104V53H56Z" fill="#796044"/>
+          <path d="M65 41H90V53H65Z" fill="#dbbe8d"/>
+          <g fill="#2d3737" stroke="#fff0cb" stroke-width="6" stroke-dasharray="7 1">
+            <circle cx="40" cy="47" r="7"/><circle cx="120" cy="47" r="7"/>
+          </g>
+          <path d="M21 99L28 76H132L139 99" fill="#465452"/>
+          <path d="M85 14l9 15m-17-15 9 15" stroke="#f9edce" stroke-width="4"/>
+          <text x="19" y="26" font-size="11" fill="#30251d">B　 北汀　 1998</text>
+        </svg>
+        <p id="clue"></p>
+      </div>
+    </details>
+    <div id="choices"></div>
+    <div id="review" hidden><button id="resume">回到当前</button><button id="revise">从这里改写</button></div>
+    <button id="restart" hidden>重新值夜 ↻</button>
+  </article>
+  <footer><span id="storage"></span><span>虚构书信小说</span></footer>
+</main>
+</body>
+</html>
