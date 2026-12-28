@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对照 · 文本比较与合并</title>
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+ <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 2H14V30H1" fill="#ff9b84"/><path d="M18 2H31V30H18" fill="#64dcc0"/><path stroke="#192334" stroke-width="2" d="M4 16H11M21 16H28M24.5 12.5V19.5"/></svg>对照</h1>
+ <span>第 46 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a>
+</div></header>
+<main class="wrap">
+ <div class="title"><h2>文本比较与合并</h2><span>仅在本页处理，刷新即清空</span></div>
+ <section id="editor">
+  <div class="pair">
+   <label><b>左稿 <small>原文</small></b><textarea id="left" placeholder="在这里粘贴原文…" spellcheck="false" autocapitalize="off"></textarea><span id="lc"></span></label>
+   <label><b>右稿 <small>修订版</small></b><textarea id="right" placeholder="在这里粘贴新版…" spellcheck="false" autocapitalize="off"></textarea><span id="rc"></span></label>
+  </div>
+  <div class="tools">
+   <button id="sample">试用示例</button><button id="swap">⇄ 交换</button><button id="clear">清空</button>
+   <button id="compare" class="primary">开始对照 →</button>
+  </div>
+  <p id="note" role="status">支持中文、代码和空行。可按 Ctrl / ⌘ + Enter 开始。</p>
+ </section>
+ <section id="review" hidden>
+  <div class="bar">
+   <button id="edit">← 编辑</button><strong id="count"></strong>
+   <button id="prev" aria-label="上一处">↑</button><button id="next" aria-label="下一处">↓</button>
+   <a href="#merged">查看合并稿</a>
+  </div>
+  <div class="tools sides"><button id="allLeft">全选左稿</button><button id="allRight">全选右稿</button><span id="summary"></span></div>
+  <p id="guide">默认采用右稿。点选每处差异的一侧，虚线框表示该行不存在。</p>
+  <div id="diff"></div>
+  <section id="merged">
+   <div class="tools"><h2>合并稿</h2><span id="status" role="status"></span><button id="copy" class="primary">复制合并稿</button></div>
+   <textarea id="result" aria-label="合并稿" readonly spellcheck="false"></textarea>
+  </section>
+ </section>
+</main>
+</body>
+</html>
