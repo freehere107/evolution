@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,920px);background:#fff4d9;color:#512817;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.sign,.books,.stats,.inputs,#week{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:14px;padding:16px 0}
+header{border-bottom:1px solid #d7bc91}
+a{color:inherit;text-underline-offset:4px}
+.sign{justify-content:center;padding:24px 0;gap:14px;color:#982f1c}
+svg{width:128px}
+h1,h2,p{margin:0}
+h1{font:900 64px/1.15 "Songti SC",serif;letter-spacing:.08em}
+.sign span{font-size:14px;letter-spacing:.15em}
+.awning{height:40px;background:repeating-linear-gradient(90deg,#b73922 0 40px,#f4cc89 40px 80px);border-top:5px solid #713419;mask:radial-gradient(circle at top,#000 20px,transparent 21px) 0 100%/40px 20px repeat-x,linear-gradient(#000 0 0) top/100% 55% no-repeat}
+#week{margin:16px 0;text-align:center;gap:6px}
+#week span{flex:1;padding:7px 0;border-bottom:2px solid #cbac78}
+#week .today,button{background:#ab351f;color:white;border-radius:6px;border:0}
+.past{color:#875f42;text-decoration:line-through}
+.books{align-items:stretch;gap:16px}
+.books>section{flex:1;min-width:0;padding:26px}
+.board{color:#fff9df;background:#234a40;border:6px solid #af6630;outline:1px solid #f1c079;outline-offset:-5px;box-shadow:inset 0 4px 9px #10251c99}
+#date,#traffic{color:#ffe29e}
+h2{font:700 28px/1.4 "Songti SC",serif}
+.board h2{margin:6px 0}
+.stats{margin:18px 0;padding:12px 0;border-block:1px dashed #ffffff77;font-size:14px}
+strong{display:block;font-size:22px}
+.slip,#report{background:#fffdf6;border:1px solid #e4c99d;box-shadow:3px 4px #e9c890}
+.slip h2{border-bottom:1px dashed #ceab7e;padding-bottom:12px}
+.inputs{gap:12px;margin-top:18px}
+label{flex:1}
+button,select{display:block;width:100%;font:inherit;font-weight:bold;min-height:48px;cursor:pointer}
+select{background:#fff9ed;color:inherit;border:1px solid #c8a876;border-radius:6px;padding:8px;margin-top:6px;font-size:21px}
+button:hover{background:#832815}
+:focus-visible{outline:3px solid #157bb3;outline-offset:3px}
+.slip p,#report p{margin:15px 0}
+#report{margin:20px 0;padding:20px}
+#report h2{color:#982f1c}
+details,#ledger{padding:16px 0;border-bottom:1px solid #d7bc91}
+summary{cursor:pointer;font-weight:bold;padding:4px 0}
+details p,#empty{margin-top:8px;color:#735338}
+small{font:14px system-ui}
+#scroll{overflow:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:9px;border-bottom:1px dashed #dec19a}
+th,td:first-child{background:#f6e3b8}
+td:first-child,th:first-child{position:sticky;left:0}
+td:nth-child(9){font-weight:bold;color:#94311a}
+footer{text-align:center}
+@media(max-width:740px){
+ header{font-size:13px;padding:10px 0}
+ .sign{padding:12px 0;gap:8px}
+ h1{font-size:40px}
+ svg{width:85px}
+ .sign span{font-size:12px;letter-spacing:.05em}
+ #week{margin:9px 0;font-size:14px}
+ .books{display:block}
+ .books>section{padding:14px}
+ .slip{margin-top:10px}
+ h2{font-size:23px}
+ .board h2{display:inline-block;margin:0 0 4px}
+ #date{float:right;font-size:14px}
+ .stats{margin:8px 0;padding:5px 0}
+ strong{font-size:18px}
+ .inputs,.slip p{margin:10px 0}
+ .slip h2{padding-bottom:6px}
+}

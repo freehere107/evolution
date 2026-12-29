@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面包街 · 七日经营</title>
+<link rel="stylesheet" href="shop.css">
+<script type="module" src="shop.js"></script>
+</head>
+<body>
+<header><span>第 47 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+ <div class="sign">
+   <svg viewBox="0 0 144 102" aria-hidden="true" fill="#f9ac41" stroke="#552c18" stroke-width="4" stroke-linejoin="round">
+    <g transform="rotate(-24 72 54)">
+     <path d="M9 63 Q5 20 74 22 Q136 21 135 59 Q133 83 76 83 Q14 83 9 63" fill="#ce6328"/>
+     <path d="M9 58 C8 19 53 14 82 18 C111 18 137 35 135 53 Q131 72 75 72 Q15 72 9 58Z"/>
+     <path fill="#ffe8a5" d="M34 32 Q48 29 52 57 Q37 54 34 32 M61 25 Q77 26 79 54 Q63 51 61 25 M88 26 Q104 25 106 54 Q91 48 88 26"/>
+     <path d="M23 49l2 4m43 7 4 1m43-18 2 3M83 35l1 3" stroke="#ffdf96"/>
+    </g>
+   </svg>
+   <div><h1>面包街</h1><span>街角烘焙社　✳　七日经营</span></div>
+ </div>
+ <div class="awning"></div>
+ <div id="week" aria-label="营业进度"></div>
+ <div class="books">
+  <section class="board">
+   <div id="date"></div>
+   <h2 id="weather"></h2>
+   <p id="event"></p>
+   <div class="stats"><div>手头现金<strong>¥<span id="cash"></span></strong></div><div>街坊口碑<strong><span id="rep"></span> / 100</strong></div></div>
+   <p id="traffic"></p>
+  </section>
+  <section class="slip">
+   <form id="plan">
+    <h2>今日出炉单</h2>
+    <div class="inputs"><label>烤多少个<select id="qty"></select></label><label>每个卖几元<select id="price"></select></label></div>
+    <p id="cost"></p>
+    <button id="open">开门营业 →</button>
+   </form>
+   <section id="receipt" hidden aria-live="polite">
+    <h2 tabindex="-1" id="outcome"></h2>
+    <p id="detail"></p><p id="reaction"></p>
+    <button id="next">准备下一天 →</button>
+   </section>
+  </section>
+ </div>
+ <section id="report" hidden>
+   <h2 id="title"></h2><p id="totals"></p><p id="record"></p>
+   <button id="restart">同一周，换个策略 ↺</button>
+ </section>
+ <details><summary>经营须知</summary>
+   <p>带着 165 元和 50 点口碑经营七天，看看最后能赚多少。每天先付 10 元店租和每个 2 元的材料费，余款不足时不能多烤。面包当天售完或报损。</p>
+   <p>参考价 6 元。口碑每提高 4 点，预期多一位买家。每涨 1 元，需求约少一成四，降价反之。实际需求还会受当天小插曲影响，每人买一个。</p>
+   <p>供货充足且定价亲民会积累口碑。高价、缺货会扣分。每次重试的天气和小插曲相同，方便比较。</p>
+ </details>
+ <section id="ledger">
+   <h2>一周账本 <small>元 / 个</small></h2>
+   <p id="empty">开门营业后，每日收支会记在这里。</p>
+   <div id="scroll" tabindex="0" role="region" aria-label="每日账目，可横向滚动" hidden>
+   <table>
+    <thead><tr><th>日期</th><th>烤量</th><th>单价</th><th>需求</th><th>卖出</th><th>剩余</th><th>收入</th><th>成本</th><th>净利</th><th>余额</th><th>口碑</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   </div>
+ </section>
+</main>
+<footer>虚构经营模拟　·　<span id="storage">进度仅保存在本机</span></footer>
+</body>
+</html>
