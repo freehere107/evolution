@@ -8,7 +8,7 @@
 <script type="module" src="shop.js"></script>
 </head>
 <body>
-<header><span>第 47 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<header><span>第 48 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
 <main>
  <div class="sign">
    <svg viewBox="0 0 144 102" aria-hidden="true" fill="#f9ac41" stroke="#552c18" stroke-width="4" stroke-linejoin="round">
@@ -47,12 +47,39 @@
  </div>
  <section id="report" hidden>
    <h2 id="title"></h2><p id="totals"></p><p id="record"></p>
-   <button id="restart">同一周，换个策略 ↺</button>
+   <button id="replay" aria-controls="lab" aria-expanded="false">如果那天换个卖法？　试算整周 →</button>
+   <button id="restart">从周一重新经营 ↺</button>
+ </section>
+ <section id="lab" hidden aria-labelledby="labTitle">
+   <h2 id="labTitle" tabindex="-1">再算一周</h2>
+   <p>点日期改出炉单，看看后几天的生意会怎样。天气和街坊的行程不变，试算不计入成绩，刷新后清除。</p>
+   <div id="impact" aria-live="polite"></div>
+   <h3>每天比原来多赚多少？ <small>元</small></h3>
+   <div id="pick" role="group" aria-label="选择试算日期"></div>
+   <div class="ticket">
+    <div id="original"></div>
+    <div class="inputs">
+     <label>计划烤量（个）<select id="trialQty"></select></label>
+     <label>试算单价（元）<select id="trialPrice"></select></label>
+    </div>
+    <p id="effect" role="status"></p>
+    <div class="actions"><button id="undo">撤销上次</button><button id="reset">还原整周</button></div>
+   </div>
+   <h3>逐日对比 <small>原账 → 试算</small></h3>
+   <p>每天先扣店租，钱不够时自动减到买得起的最大烤量，每批 5 个。下表列实际烤量。</p>
+   <p id="limits" role="status"></p>
+   <div class="trialScroll" tabindex="0" role="region" aria-label="逐日试算，可横向滚动">
+    <table>
+     <thead><tr><th>日期</th><th>烤量</th><th>定价</th><th>需求</th><th>报损</th><th>净利</th><th>余额</th><th>口碑</th></tr></thead>
+     <tbody id="trialRows"></tbody>
+    </table>
+   </div>
+   <button id="back">返回周报 ↑</button>
  </section>
  <details><summary>经营须知</summary>
    <p>带着 165 元和 50 点口碑经营七天，看看最后能赚多少。每天先付 10 元店租和每个 2 元的材料费，余款不足时不能多烤。面包当天售完或报损。</p>
    <p>参考价 6 元。口碑每提高 4 点，预期多一位买家。每涨 1 元，需求约少一成四，降价反之。实际需求还会受当天小插曲影响，每人买一个。</p>
-   <p>供货充足且定价亲民会积累口碑。高价、缺货会扣分。每次重试的天气和小插曲相同，方便比较。</p>
+   <p>供货充足且定价亲民会积累口碑。高价、缺货会扣分。七天后可在周报中挑任意一天试算新策略，无需重开。</p>
  </details>
  <section id="ledger">
    <h2>一周账本 <small>元 / 个</small></h2>

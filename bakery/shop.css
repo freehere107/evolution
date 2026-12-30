@@ -62,3 +62,33 @@ footer{text-align:center}
  .inputs,.slip p{margin:10px 0}
  .slip h2{padding-bottom:6px}
 }
+#replay{background:#234a40;margin-bottom:10px}
+#lab{padding:clamp(10px,3vw,24px);border:2px solid #234a40;background:#fffdf6;scroll-margin-top:10px}
+#lab h2,#lab h3{color:#234a40}
+#lab p{font-size:15px;margin:8px 0}
+#lab h3{margin:18px 0 8px}
+#impact,#pick,.actions{display:flex;gap:6px;text-align:center}
+#impact{background:#234a40;color:#fff4d9;border-radius:6px;padding:14px 4px;margin:14px 0}
+#impact div,#pick button{flex:1;min-width:0}
+#impact strong{color:#ffdf92;font-size:clamp(17px,3vw,26px)}
+#impact small{font-size:13px}
+#pick button{color:#603c23;background:#f4e8d2;white-space:pre-line;padding:8px 0;border-radius:6px 6px 0 0}
+#pick .up{background:#cee7cd;color:#17503f}
+#pick .down{background:#ffdaca;color:#962810}
+#pick button[aria-pressed=true]{background:#234a40;color:#fff6df}
+.ticket{padding:14px;background:#f4e8d2;border-top:4px solid #234a40}
+.ticket .inputs{margin:8px 0}
+#original{font-weight:700}
+#lab button:disabled{opacity:.45;cursor:default}
+#lab .actions button,#back{background:transparent;border:1px solid #ab351f;color:#902f1c}
+#lab button:hover:enabled{box-shadow:inset 0 0 0 2px #c1771c}
+#limits{color:#942614;font-weight:bold}
+.trialScroll{overflow:auto;margin-bottom:14px}
+.chosen{background:#fff1c9}
+.changed{color:#17503f;font-weight:bold}
+@media(max-width:540px){
+ #pick{gap:2px;font-size:13px}
+ #impact{gap:2px;font-size:14px}
+ #impact small{font-size:12px}
+ .ticket{font-size:14px;padding:10px}
+}

@@ -17,16 +17,21 @@ for(let n=4;n<=10;n++)$('price').add(new Option(n,n));
 $('qty').value='25';
 $('price').value='6';
 const expense=q=>10+2*q;
-const forecast=()=>days[log.length][2]+(rep-50)/4;
+const forecast=(day,reputation)=>days[day][2]+(reputation-50)/4;
+const capacity=money=>Math.min(60,Math.floor((money-10)/10)*5);
+function settle(day,money,reputation,q,p){
+  const demand=Math.max(5,Math.round(forecast(day,reputation)*(1-.14*(p-6)))+days[day][3]);
+  const sold=Math.min(q,demand), income=sold*p, cost=expense(q);
+  const delta=(sold===demand?4:-Math.ceil(10*(1-sold/demand)))+2*(6-p);
+  const score=Math.max(0,Math.min(100,reputation+delta));
+  return [names[day],q,p,demand,sold,q-sold,income,cost,income-cost,money+income-cost,score];
+}
 function trade(q,p){
   if(!Number.isInteger(q)||q%5||q<5||q>60||expense(q)>cash||
     !Number.isInteger(p)||p<4||p>10||log.length>=7)return false;
-  const demand=Math.max(5,Math.round(forecast()*(1-.14*(p-6)))+days[log.length][3]);
-  const sold=Math.min(q,demand), income=sold*p, cost=expense(q);
-  const delta=(sold===demand?4:-Math.ceil(10*(1-sold/demand)))+2*(6-p);
-  cash+=income-cost;
-  rep=Math.max(0,Math.min(100,rep+delta));
-  log.push([names[log.length],q,p,demand,sold,q-sold,income,cost,income-cost,cash,rep]);
+  const row=settle(log.length,cash,rep,q,p);
+  cash=row[9];rep=row[10];
+  log.push(row);
   return true;
 }
 function restore(){
@@ -65,9 +70,9 @@ function render(){
   $('report').hidden=!done;
   const last=log.at(-1);
   if(!closed){
-    $('traffic').textContent='按 6 元定价，预计约 '+Math.round(forecast())+' 位买家。';
+    $('traffic').textContent='按 6 元定价，预计约 '+Math.round(forecast(i,rep))+' 位买家。';
     for(const o of $('qty').options)o.disabled=expense(+o.value)>cash;
-    $('qty').value=Math.min(last?.[1]??25,Math.floor((cash-10)/10)*5);
+    $('qty').value=Math.min(last?.[1]??25,capacity(cash));
     $('price').value=last?.[2]??6;
     quote();
   }else{
@@ -85,7 +90,7 @@ function render(){
     $('record').textContent='本机最佳净利 '+best+' 元。'+(sum(5)>sum(3)-sum(4)?'下周试试少烤一些，减少报损。':sum(3)>sum(4)?'对照缺货日，试试增产或调价。':'供需正好，再试试另一种定价。');
   }
   $('empty').hidden=!!last;$('scroll').hidden=!last;
-  document.querySelector('tbody').replaceChildren(...log.map(row=>{
+  document.querySelector('#ledger tbody').replaceChildren(...log.map(row=>{
     const tr=document.createElement('tr');
     for(const value of row)tr.insertCell().textContent=value;
     return tr;
@@ -103,5 +108,97 @@ function morning(){
   $('week').scrollIntoView({block:'nearest'});
 }
 $('next').onclick=morning;
-$('restart').onclick=()=>{cash=initial;rep=50;log=[];morning()};
+$('restart').onclick=()=>{cash=initial;rep=50;log=[];closeTrial();morning()};
+
+// Trial orders keep their requested quantities. A later cash shortage can
+// reduce production temporarily without losing the player's intended order.
+let trial,day=0;
+const undo=[];
+const originalOrders=()=>log.map(row=>row.slice(1,3));
+function simulate(){
+  let money=initial,reputation=50;
+  return trial.map(([q,p],i)=>{
+    const row=settle(i,money,reputation,Math.min(q,capacity(money)),p);
+    money=row[9];reputation=row[10];
+    return row;
+  });
+}
+function showTrial(){
+  const sim=simulate(),row=sim[day],actual=log[day];
+  const sum=(list,k)=>list.reduce((s,r)=>s+r[k],0);
+  const metrics=[['整周净利',8,'元'],['周末口碑',10,'点'],['整周报损',5,'个']];
+  $('impact').replaceChildren(...metrics.map(([label,k,unit])=>{
+    const value=list=>k===10?list[6][10]:sum(list,k);
+    const old=value(log),next=value(sim);
+    const card=document.createElement('div'),big=document.createElement('strong'),small=document.createElement('small');
+    big.textContent=next+' '+unit;
+    small.textContent='原 '+old+' ('+signed(next-old)+')';
+    card.append(label,big,small);
+    return card;
+  }));
+  const limits=[];
+  $('trialRows').replaceChildren(...sim.map((r,i)=>{
+    const delta=r[8]-log[i][8],btn=$('pick').children[i];
+    btn.textContent=names[i]+'\n'+signed(delta);
+    btn.setAttribute('aria-pressed',day===i);
+    btn.className=delta>0?'up':delta<0?'down':'';
+    if(r[1]<trial[i][0])limits.push(names[i]+'从 '+trial[i][0]+' 减到 '+r[1]+' 个');
+    const tr=document.createElement('tr');
+    if(i===day)tr.className='chosen';
+    tr.insertCell().textContent=names[i];
+    for(const k of [1,2,3,5,8,9,10]){
+      const cell=tr.insertCell(),old=log[i][k];
+      cell.dataset.original=old;cell.dataset.value=r[k];
+      cell.textContent=old===r[k]?r[k]:old+' → '+r[k];
+      if(old!==r[k])cell.className='changed';
+    }
+    return tr;
+  }));
+  $('limits').textContent=limits.length?'现金不足，已减产：'+limits.join('，')+'。':'';
+  $('original').textContent=names[day]+' · '+days[day][0]+'　原烤 '+actual[1]+' 个，每个 '+actual[2]+' 元';
+  $('trialQty').value=trial[day][0];$('trialPrice').value=trial[day][1];
+  const after=sim[6][9]-cash-(row[9]-actual[9]);
+  $('effect').textContent='实际烤 '+row[1]+' 个，售出 '+row[4]+' 个。当天净利变化 '+signed(row[8]-actual[8])+' 元，收市口碑变化 '+signed(row[10]-actual[10])+' 点。'+
+    (day<6?'余下 '+(6-day)+' 天合计净利变化 '+signed(after)+' 元。':'');
+  $('undo').disabled=!undo.length;
+  $('reset').disabled=trial.every(([q,p],i)=>q===log[i][1]&&p===log[i][2]);
+}
+for(const [i,name] of names.entries()){
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>{day=i;showTrial()};
+  $('pick').append(b);
+}
+function editTrial(next){
+  undo.push({trial,day});
+  if(undo.length>100)undo.shift();
+  trial=next;showTrial();
+}
+for(const [id,source] of [['trialQty','qty'],['trialPrice','price']]){
+  for(const o of $(source).options)$(id).add(new Option(o.text,o.value));
+  $(id).onchange=()=>editTrial(trial.map((pair,i)=>i===day?[+$('trialQty').value,+$('trialPrice').value]:pair));
+}
+$('undo').onclick=()=>{
+  ({trial,day}=undo.pop());showTrial();
+};
+$('reset').onclick=()=>editTrial(originalOrders());
+function closeTrial(){
+  $('lab').hidden=true;
+  $('replay').setAttribute('aria-expanded','false');
+  trial=null;undo.length=0;day=0;
+}
+$('replay').onclick=()=>{
+  if(!trial)trial=originalOrders();
+  $('lab').hidden=false;
+  $('replay').setAttribute('aria-expanded','true');
+  showTrial();
+  $('labTitle').focus({preventScroll:true});
+  $('lab').scrollIntoView();
+};
+$('back').onclick=()=>{
+  $('lab').hidden=true;
+  $('replay').setAttribute('aria-expanded','false');
+  $('replay').focus();
+  $('report').scrollIntoView();
+};
 restore();render();
