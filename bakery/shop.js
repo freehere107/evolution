@@ -1,3 +1,5 @@
+import {resetKitchen,batch,bonus,label,wishes,buyers} from './counter.js';
+const bakes=[];
 const $=id=>document.getElementById(id);
 const days=[
   ['晴朗','通勤的人从街角经过，赶着买早餐。',25,2,'隔壁办公室加了两份早餐。'],
@@ -19,17 +21,19 @@ $('price').value='6';
 const expense=q=>10+2*q;
 const forecast=(day,reputation)=>days[day][2]+(reputation-50)/4;
 const capacity=money=>Math.min(60,Math.floor((money-10)/10)*5);
-function settle(day,money,reputation,q,p){
-  const demand=Math.max(5,Math.round(forecast(day,reputation)*(1-.14*(p-6)))+days[day][3]);
+function settle(day,money,reputation,q,p,bake){
+  const demand=Math.max(5,Math.round(forecast(day,reputation)*(1-.14*(p-6)))+days[day][3])+buyers(day,bake);
   const sold=Math.min(q,demand), income=sold*p, cost=expense(q);
-  const delta=(sold===demand?4:-Math.ceil(10*(1-sold/demand)))+2*(6-p);
+  const delta=(sold===demand?4:-Math.ceil(10*(1-sold/demand)))+2*(6-p)+(bonus(bake)?3:0);
   const score=Math.max(0,Math.min(100,reputation+delta));
   return [names[day],q,p,demand,sold,q-sold,income,cost,income-cost,money+income-cost,score];
 }
-function trade(q,p){
+function trade(q,p,bake){
   if(!Number.isInteger(q)||q%5||q<5||q>60||expense(q)>cash||
     !Number.isInteger(p)||p<4||p>10||log.length>=7)return false;
-  const row=settle(log.length,cash,rep,q,p);
+  if(!bake||![0,1,2].includes(bake.kind)||!Number.isFinite(bake.heat)||bake.heat<0||bake.heat>1)bake=null;
+  const row=settle(log.length,cash,rep,q,p,bake);
+  bakes.push(bake);
   cash=row[9];rep=row[10];
   log.push(row);
   return true;
@@ -38,17 +42,22 @@ function restore(){
   try{
     const saved=JSON.parse(localStorage.getItem(key));
     if(!saved||!Array.isArray(saved.orders)||saved.orders.length>7)return;
-    for(const pair of saved.orders)if(!Array.isArray(pair)||!trade(pair[0],pair[1]))break;
+    for(const pair of saved.orders)if(!Array.isArray(pair)||!trade(pair[0],pair[1],pair[2]))break;
     closed=log.length===7||!!(log.length&&saved.closed);
     if(Number.isSafeInteger(saved.best))best=saved.best;
   }catch{$('storage').textContent='进度仅在本页保留'}
 }
 function persist(){
   try{
-    localStorage.setItem(key,JSON.stringify({orders:log.map(row=>row.slice(1,3)),closed,best}));
+    localStorage.setItem(key,JSON.stringify({orders:log.map((row,i)=>bakes[i]?[row[1],row[2],bakes[i]]:row.slice(1,3)),closed,best}));
   }catch{$('storage').textContent='进度仅在本页保留'}
 }
 const signed=n=>n>0?'+'+n:String(n);
+function estimate(){
+  const demand=Math.round(forecast(log.length,rep))+buyers(log.length,batch());
+  $('traffic').textContent='按 6 元定价，预计约 '+demand+' 位买家。';
+}
+$('bench').addEventListener('baked',estimate);
 function quote(){
   const q=+$('qty').value;
   $('cost').textContent='材料 '+2*q+' 元 ＋ 店租 10 元，预付后余 '+(cash-expense(q))+' 元';
@@ -69,8 +78,10 @@ function render(){
   $('next').hidden=!closed||done;
   $('report').hidden=!done;
   const last=log.at(-1);
+  resetKitchen(closed,bakes[i],i);
+  $('wish').textContent=closed?label(bakes[i])+'　·　售出 '+last[4]+' 个':names[i]+'　街坊想吃「'+wishes[i]+'」　选中多来 3 人';
   if(!closed){
-    $('traffic').textContent='按 6 元定价，预计约 '+Math.round(forecast(i,rep))+' 位买家。';
+    estimate();
     for(const o of $('qty').options)o.disabled=expense(+o.value)>cash;
     $('qty').value=Math.min(last?.[1]??25,capacity(cash));
     $('price').value=last?.[2]??6;
@@ -99,16 +110,16 @@ function render(){
 $('qty').onchange=quote;
 $('plan').onsubmit=e=>{
   e.preventDefault();
-  if(closed||!trade(+$('qty').value,+$('price').value))return;
+  if(closed||!trade(+$('qty').value,+$('price').value,batch()))return;
   if(log.length===7)best=Math.max(best??-Infinity,cash-initial);
-  closed=true;persist();render();$('outcome').focus();
+  closed=true;persist();render();$('outcome').focus({preventScroll:true});$('station').scrollIntoView({block:'nearest'});
 };
 function morning(){
-  closed=false;persist();render();$('qty').focus({preventScroll:true});
-  $('week').scrollIntoView({block:'nearest'});
+  closed=false;persist();render();$('bench').focus({preventScroll:true});
+  $('station').scrollIntoView({block:'start'});
 }
 $('next').onclick=morning;
-$('restart').onclick=()=>{cash=initial;rep=50;log=[];closeTrial();morning()};
+$('restart').onclick=()=>{cash=initial;rep=50;log=[];bakes.length=0;closeTrial();morning()};
 
 // Trial orders keep their requested quantities. A later cash shortage can
 // reduce production temporarily without losing the player's intended order.
@@ -118,7 +129,7 @@ const originalOrders=()=>log.map(row=>row.slice(1,3));
 function simulate(){
   let money=initial,reputation=50;
   return trial.map(([q,p],i)=>{
-    const row=settle(i,money,reputation,Math.min(q,capacity(money)),p);
+    const row=settle(i,money,reputation,Math.min(q,capacity(money)),p,bakes[i]);
     money=row[9];reputation=row[10];
     return row;
   });
@@ -155,7 +166,7 @@ function showTrial(){
     return tr;
   }));
   $('limits').textContent=limits.length?'现金不足，已减产：'+limits.join('，')+'。':'';
-  $('original').textContent=names[day]+' · '+days[day][0]+'　原烤 '+actual[1]+' 个，每个 '+actual[2]+' 元';
+  $('original').textContent=names[day]+' · '+days[day][0]+' · '+label(bakes[day])+'　原烤 '+actual[1]+' 个，每个 '+actual[2]+' 元';
   $('trialQty').value=trial[day][0];$('trialPrice').value=trial[day][1];
   const after=sim[6][9]-cash-(row[9]-actual[9]);
   $('effect').textContent='实际烤 '+row[1]+' 个，售出 '+row[4]+' 个。当天净利变化 '+signed(row[8]-actual[8])+' 元，收市口碑变化 '+signed(row[10]-actual[10])+' 点。'+

@@ -5,7 +5,6 @@ header,footer{font-size:14px;padding:16px 0}
 header{border-bottom:1px solid #d7bc91}
 a{color:inherit;text-underline-offset:4px}
 .sign{justify-content:center;padding:24px 0;gap:14px;color:#982f1c}
-svg{width:128px}
 h1,h2,p{margin:0}
 h1{font:900 64px/1.15 "Songti SC",serif;letter-spacing:.08em}
 .sign span{font-size:14px;letter-spacing:.15em}
@@ -48,7 +47,6 @@ footer{text-align:center}
  header{font-size:13px;padding:10px 0}
  .sign{padding:12px 0;gap:8px}
  h1{font-size:40px}
- svg{width:85px}
  .sign span{font-size:12px;letter-spacing:.05em}
  #week{margin:9px 0;font-size:14px}
  .books{display:block}
@@ -92,3 +90,51 @@ footer{text-align:center}
  #impact small{font-size:12px}
  .ticket{font-size:14px;padding:10px}
 }
+
+/* The bench comes first on phones. Orders stay available alongside it. */
+body{width:min(94%,1140px)}
+header{padding:9px 0}
+.sign{padding:9px;gap:10px}
+h1{font-size:clamp(32px,4vw,44px)}
+.awning{margin-bottom:10px}
+.store{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.store>*{min-width:0}
+#week{margin:0 0 10px;font-size:14px}
+.books{display:grid;grid-template-columns:100%;gap:10px}
+.books>section{padding:14px}
+.slip{margin:0}
+#date{float:right;font-size:14px}
+.board h2{display:inline-block;margin:0;font-size:21px}
+.stats{margin:6px 0;padding:6px 0}
+.stats strong{font-size:18px}
+.inputs,.slip p{margin:10px 0}
+.slip h2{font-size:22px;padding-bottom:4px}
+#station{background:#713820;padding:6px;border-radius:16px;box-shadow:0 5px #472618;scroll-margin-top:12px}
+#bench{position:relative;padding:0;overflow:hidden;border-radius:10px;touch-action:manipulation;user-select:none;cursor:pointer}
+#bench:disabled{cursor:default}
+#bench:active:enabled{filter:brightness(1.07)}
+canvas{display:block;width:100%}
+#wish,#tip{color:#fff4da;text-align:center;font-size:clamp(13px,2vw,16px);padding:6px 2px}
+#wish{font-weight:bold}
+#action{display:block;background:#a43720;color:#fffceb;border-top:3px solid #ffcf79;padding:9px;font-size:19px;letter-spacing:.04em}
+#bench:disabled #action{background:#225345}
+#shapes:not([hidden]){display:flex;gap:6px;margin-top:7px}
+#shapes button{flex:1;min-width:0;background:#f8dfb2;color:#5e2b19;border:3px solid transparent;padding:2px 0 4px}
+#shapes canvas{max-width:114px;margin:auto}
+#shapes [aria-pressed=true]{border-color:#ef9a35;background:#fff9de}
+#shapes [aria-pressed=true]::after{content:' ✓';color:#9e3218}
+#meter{background:#fff5d7;margin-top:6px;padding:12px;border-radius:10px;text-align:center}
+#track{height:18px;background:linear-gradient(90deg,#f6c076 60%,#29825c 60% 86%,#9a4134 86%);border-radius:9px;position:relative;margin-bottom:6px}
+#needle{position:absolute;top:-5px;width:6px;height:28px;background:#251410;transform:translateX(-3px);box-shadow:0 0 0 2px #fff;border-radius:4px}
+#take{margin-top:5px}
+#open:disabled{background:#956d60;cursor:default}
+@media(max-width:800px){
+ .store{grid-template-columns:100%;gap:14px}
+ .awning{height:24px;margin-bottom:5px}
+ .sign{padding:6px}
+ #station{width:min(100%,520px);margin:auto}
+ #shapes canvas{max-width:88px}
+ #tip,#wish{padding:4px 1px}
+ #action{font-size:17px;padding:8px}
+}
+[hidden]{display:none!important}

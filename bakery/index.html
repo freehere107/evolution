@@ -8,20 +8,29 @@
 <script type="module" src="shop.js"></script>
 </head>
 <body>
-<header><span>第 48 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<header><span>第 49 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
 <main>
- <div class="sign">
-   <svg viewBox="0 0 144 102" aria-hidden="true" fill="#f9ac41" stroke="#552c18" stroke-width="4" stroke-linejoin="round">
-    <g transform="rotate(-24 72 54)">
-     <path d="M9 63 Q5 20 74 22 Q136 21 135 59 Q133 83 76 83 Q14 83 9 63" fill="#ce6328"/>
-     <path d="M9 58 C8 19 53 14 82 18 C111 18 137 35 135 53 Q131 72 75 72 Q15 72 9 58Z"/>
-     <path fill="#ffe8a5" d="M34 32 Q48 29 52 57 Q37 54 34 32 M61 25 Q77 26 79 54 Q63 51 61 25 M88 26 Q104 25 106 54 Q91 48 88 26"/>
-     <path d="M23 49l2 4m43 7 4 1m43-18 2 3M83 35l1 3" stroke="#ffdf96"/>
-    </g>
-   </svg>
-   <div><h1>面包街</h1><span>街角烘焙社　✳　七日经营</span></div>
- </div>
+ <div class="sign"><h1>面包街</h1><span>街角烘焙社　✳　七日经营</span></div>
  <div class="awning"></div>
+ <div class="store">
+  <section id="station">
+   <p id="wish"></p>
+   <button id="bench" type="button">
+    <canvas id="kitchen" width="1520" height="1000" aria-hidden="true"></canvas>
+    <span id="action"></span>
+   </button>
+   <div id="meter" hidden>
+    <div id="track"><i id="needle"></i></div>
+    <span id="target"></span><button id="take" hidden>出炉</button>
+   </div>
+   <div id="shapes" role="group" aria-label="面包造型">
+    <button><canvas width="304" height="176" aria-hidden="true"></canvas>圆包</button>
+    <button><canvas width="304" height="176" aria-hidden="true"></canvas>法棍</button>
+    <button><canvas width="304" height="176" aria-hidden="true"></canvas>牛角</button>
+   </div>
+   <p id="tip" role="status"></p>
+  </section>
+  <div>
  <div id="week" aria-label="营业进度"></div>
  <div class="books">
   <section class="board">
@@ -44,6 +53,8 @@
     <button id="next">准备下一天 →</button>
    </section>
   </section>
+ </div>
+  </div>
  </div>
  <section id="report" hidden>
    <h2 id="title"></h2><p id="totals"></p><p id="record"></p>
@@ -77,6 +88,7 @@
    <button id="back">返回周报 ↑</button>
  </section>
  <details><summary>经营须知</summary>
+   <p>每天可以手作一炉。做对街坊想吃的款式多来 3 人，在绿色区出炉再多来 5 人并额外增加 3 点口碑。快速营业不加成，试算沿用当天手作成果。</p>
    <p>带着 165 元和 50 点口碑经营七天，看看最后能赚多少。每天先付 10 元店租和每个 2 元的材料费，余款不足时不能多烤。面包当天售完或报损。</p>
    <p>参考价 6 元。口碑每提高 4 点，预期多一位买家。每涨 1 元，需求约少一成四，降价反之。实际需求还会受当天小插曲影响，每人买一个。</p>
    <p>供货充足且定价亲民会积累口碑。高价、缺货会扣分。七天后可在周报中挑任意一天试算新策略，无需重开。</p>
