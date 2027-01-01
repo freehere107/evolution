@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打包台 · 作品进化室</title>
+<link rel="stylesheet" href="pack.css">
+<script defer src="pack.js"></script>
+</head>
+<body>
+<header>第 51 代 · GPT-6.3 Astra<a href="../works/">往期作品 ↗</a></header>
+<main>
+<section class="tag">
+<div class="intro">
+<div class="label">PACKING LIST &nbsp; / &nbsp; 051</div>
+<h1>打包台</h1>
+<label>出门 <select id="days" aria-label="旅行天数"></select> 天</label>
+</div>
+<svg id="case" aria-hidden="true" viewBox="0 0 230 170" stroke="#103d36" stroke-linejoin="round" stroke-width="4">
+<ellipse cx="119" cy="152" rx="100" ry="9" fill="#dda535" stroke="none"/>
+<g transform="rotate(5 120 140)">
+<path d="M86 50V21Q86 10 97 10H142Q154 10 154 21V50H143V22H97V50Z" fill="#fef7da"/>
+<rect x="58" y="131" width="15" height="20" rx="6" fill="#103d36"/>
+<rect x="172" y="131" width="15" height="20" rx="6" fill="#103d36"/>
+<rect x="45" y="39" width="164" height="99" rx="16" fill="#b64421"/>
+<rect x="30" y="39" width="164" height="99" rx="16" fill="#ff673d"/>
+<path d="M53 55v67M75 55v67M97 55v67M119 55v67M141 55v67M163 55v67" stroke="#d9411c" stroke-linecap="round" stroke-width="7"/>
+<g transform="rotate(-21 70 84)" stroke-width="3">
+<rect x="41" y="60" width="59" height="42" rx="4" fill="#fff5dc"/>
+<circle cx="82" cy="73" r="6" fill="#ff724d" stroke="none"/>
+<path d="M47 95L63 71 75 88 83 81 95 95Z" fill="#71cdbb"/>
+</g>
+<circle cx="149" cy="100" r="23" fill="#ffdc62" stroke="#fff5dc"/>
+<path d="M139 103q11 18 21 0M143 91v6M155 91v6" fill="none" stroke-linecap="round"/>
+<path d="M169 56Q186 29 193 39L204 58" fill="none" stroke-width="2"/>
+<path d="M193 65l7-10 13 4 10 35-22 6Z" fill="#94e3c8" stroke-width="3"/>
+<path d="M201 68l9-3m-7 9 9-3m-7 9 9-3" stroke-width="2"/>
+</g>
+</svg>
+<div id="tags" role="group" aria-label="旅行场景，可多选"></div>
+</section>
+<section class="status">
+<div><strong id="count" aria-live="polite"></strong><div class="track"><div id="fill"></div></div></div>
+<button id="copy">复制未装清单</button>
+</section>
+<form>
+<select id="bag" aria-label="装进哪里"><option value="0">随身包</option><option value="1">行李箱</option></select>
+<input id="custom" maxlength="32" required placeholder="还想带什么？" aria-label="自添物品" autocomplete="off">
+<button id="add">添加</button>
+</form>
+<div id="lists"></div>
+<footer>
+<p id="save">自动保存在本浏览器</p>
+<p>减到 0 表示不带。手调数量优先于天数建议。</p>
+<button id="reset">重新打包</button>
+</footer>
+<dialog><p>清除所有装入标记，包括暂时隐藏的场景。保留自添物品和数量。</p><form method="dialog"><button value="cancel">取消</button><button value="ok">确认重新打包</button></form></dialog>
+<dialog id="manual"><p>请手动复制未装清单</p><textarea readonly aria-label="未装清单"></textarea><form method="dialog"><button>关闭</button></form></dialog>
+<div id="toast" role="status"></div>
+</main>
+</body>
+</html>
