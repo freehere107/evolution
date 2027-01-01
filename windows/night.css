@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101730;color:#fff1ce;font:16px system-ui,sans-serif;min-height:100svh;display:flow-root}
+#sky{position:fixed;inset:0;overflow:hidden;z-index:-1;background:linear-gradient(#151c44,#43568d 60%,#fbac93);pointer-events:none}
+.late #sky{background:linear-gradient(#060c2b,#26355f 58%,#907696)}
+.midnight #sky{background:linear-gradient(#190f3b,#484486 62%,#d990a6)}
+#sky>svg{position:absolute;bottom:0;width:100%;height:54%}
+#sky i{position:absolute;background:#fff;border-radius:100%;animation:snow 14s linear infinite;width:3px;height:3px}
+#sky b{position:absolute;border-radius:50%;width:5.5vw;aspect-ratio:1;background:#ffe9ae;box-shadow:0 0 50px #ffe9ae66;top:14%;left:17%}
+header{display:flex;justify-content:space-between;margin:14px 4vw;font-size:12px;color:#dae3fa}
+a{color:inherit;text-decoration:none}
+main{text-align:center;width:min(96%,max(405px,65svh),630px);margin:2vh auto 0}
+h1,h2{font-family:Songti SC,STSong,serif;margin:0}
+h1{font-size:clamp(32px,5vh,48px);letter-spacing:.18em;text-indent:.18em;text-shadow:0 4px #0f183b}
+p{margin:6px 0 14px}
+#hint,footer{font-size:14px;letter-spacing:.06em}
+button{border:none;background:none;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #63ffe9;outline-offset:3px}
+.times{display:flex;align-items:center;justify-content:center;gap:4px}
+.times button{font:bold 15px ui-monospace,monospace;padding:10px 16px;border-radius:30px;background:#101730;color:#eaeafa}
+.times [aria-pressed=true]{color:#161d3b;background:#ffdb84}
+section{margin-top:6px}
+svg{display:block;width:100%}
+#house{margin:0 3%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vh,21px) 5%;padding:4.5% 5% 6%;background:repeating-linear-gradient(0deg,#19274444 0 2px,transparent 2px 11px),linear-gradient(90deg,#273453,#505578 50%,#273453);border-bottom:9px solid #121c36;box-shadow:0 8px 44px #11183177,inset 0 7px #10173055}
+.room{position:relative;box-shadow:0 0 0 5px #1d213b,0 0 25px #ffb66c44;transition:transform .2s}
+.room:after{content:"";position:absolute;inset:auto -6% -6px;background:#aaaac4;border-top:3px solid #f2ede7;height:3px;box-shadow:0 4px #10173066}
+.room:hover,.room:focus-visible{transform:scale(1.045);z-index:1}
+.room span{position:absolute;top:0;left:0;color:#fff3cf;background:#322239da;border-radius:0 0 5px;font:bold 11px monospace;padding:2px 5px}
+footer{margin:12px 0 18px;text-shadow:0 1px 5px black}
+dialog{padding:0;border:none;background:#fff2d7;color:#312439;width:min(94vw,468px);border-radius:14px;max-height:94svh}
+dialog::backdrop{background:#09112ddb}
+.page{padding:18px 6%}
+h2{margin-top:16px;font-size:21px}
+#story{line-height:1.7;min-height:5.1em}
+#close{position:absolute;top:8px;right:8px;border-radius:50%;background:#101730;color:white;font-size:25px;width:40px;height:40px}
+#next{color:#763521;font-weight:bold;padding:10px 0}
+.sway,.nod,.star{transform-box:fill-box;transform-origin:center bottom;animation:sway 2.4s ease-in-out infinite alternate}
+.nod{animation:nod 1.5s ease-in-out infinite alternate}
+.star{animation:glow 1s ease-in-out infinite alternate}
+.midnight .nod{animation-duration:.45s}
+#sky em{display:none;position:absolute;width:1px;height:1px}
+.midnight #sky em{display:block}
+#sky em span{position:absolute;background:currentColor;width:3px;height:16px;border-radius:2px;animation:burst 3s ease-out infinite;animation-delay:inherit}
+@keyframes burst{0%{transform:rotate(var(--r)) translateY(0);opacity:1}58%,100%{transform:rotate(var(--r)) translateY(-13vw) scale(.5);opacity:0}}
+@keyframes snow{from{transform:translate(0,-4vh)}to{transform:translate(5vw,104vh)}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nod{to{transform:translateY(-3px) rotate(3deg)}}
+@keyframes glow{to{filter:drop-shadow(0 0 7px #fff);transform:translateY(-2px)}}
+@media(max-height:740px){main{margin:0 auto}header{margin:8px 4vw}#hint{margin:2px 0 8px}section{margin:0}}
+@media(prefers-reduced-motion:reduce){*,#sky i,#sky em span{animation:none!important;transition:none!important}#sky em span{transform:rotate(var(--r)) translateY(-12vw)}}
+@media(max-width:480px){#sky b{left:8%}}
+#street{display:none;overflow:hidden;background:linear-gradient(transparent 76%,#18223b 76%);padding-bottom:8px}
+.midnight #street{display:block}
+#street svg{width:clamp(152px,24vw,230px);margin:auto;animation:drive 10s ease-in-out infinite}
+#flash{animation:blink 10s linear infinite}
+@keyframes drive{0%{transform:translateX(calc(-50vw - 100%))}36%,65%{transform:translateX(0)}100%{transform:translateX(calc(50vw + 100%))}}
+@keyframes blink{0%,39%,44%,47%,52%,100%{opacity:.1}40%,43%,48%,51%{opacity:1}}

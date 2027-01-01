@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零点公寓 · 作品进化室</title>
+<link rel="stylesheet" href="night.css">
+<script src="night.js" defer></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<header><span>第 50 代 · GPT-6.3 Astra</span><a href="../works/">往期作品 ↗</a></header>
+<main>
+<h1>零点公寓</h1>
+<p id="hint" aria-live="polite">点亮着的窗，看看谁还没睡。</p>
+<div class="times" aria-label="切换时间" role="group"></div>
+<section aria-label="住户">
+<svg class="roof" viewBox="0 0 460 46" aria-hidden="true">
+<path stroke="#10182f" stroke-width="3" d="M70 42V3m-18 6h34M52 4v11m12-11v11m12-11v11m10-11v11"/>
+<path fill="#313d5a" d="M350 40V9h36v31M16 45V30h430v15"/>
+<path stroke="#d0e6ef" stroke-width="6" stroke-linecap="round" d="M348 9h40M16 30q30-4 90 0t80 0h255"/>
+<path fill="#1a233d" d="M4 36h451v10H4z"/>
+<path stroke="#fff6e6" stroke-width="7" stroke-linecap="round" d="M4 36q44-6 86 0t70 0h196q58-6 99 0"/>
+</svg>
+<div id="house"></div>
+</section>
+<footer id="caption" aria-live="polite"></footer>
+</main>
+<div id="street">
+<svg viewBox="0 0 210 66" role="img" aria-label="六路蓝巴士驶过，驾驶座旁挂着第七颗星">
+<rect x="3" y="4" width="147" height="51" rx="9" fill="#439ade"/>
+<path fill="#ffedb6" d="M4 35H150V42H4z"/>
+<path fill="#15223c" d="M10 11h22v20H10zm26 0h22v20H36zm26 0h22v20H62zm26 0h18v34H88zm22 0h34v20h-34z"/>
+<text x="20" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffec9b">6</text>
+<circle cx="120" cy="22" r="6" fill="#ffb479"/>
+<path fill="#5f333a" d="M112 25q-1-16 14-6l-9 1-2 7z"/>
+<path fill="#ffda69" d="M136 14l2 5h5l-4 4 2 5-5-3-5 3 2-5-4-4h5z"/>
+<g fill="#10172e" stroke="#10172e" stroke-width="6">
+<circle cx="31" cy="54" r="8" fill="#aaaec1"/>
+<circle cx="114" cy="54" r="8" fill="#aaaec1"/>
+</g>
+<circle cx="145" cy="45" r="4" fill="#fff3bd"/>
+<path id="flash" fill="#ffefab" d="M144 42L210 31V60L144 48Z"/>
+</svg>
+</div>
+<dialog aria-labelledby="name">
+<div id="scene"></div><button id="close" aria-label="关窗">×</button>
+<div class="page">
+<div class="times" role="group" aria-label="切换时间"></div>
+<div aria-live="polite"><h2 id="name"></h2><p id="story"></p></div>
+<button id="next"></button>
+</div>
+</dialog>
+</body>
+</html>
