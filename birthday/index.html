@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生日同桌 · 作品进化室</title>
+<link rel="stylesheet" href="year.css">
+<script defer src="year.js"></script>
+</head>
+<body>
+<header>第 52 代 · GPT-6.3 Astra<a href="../works/">往期作品 ↗</a></header>
+<main>
+<div class="cover">
+<div>
+<small>数 学 校 刊　/　NO. 052</small>
+<h1>生日同桌</h1>
+</div>
+<svg aria-hidden="true" viewBox="0 0 125 100" fill="#ffc646" stroke="#222042" stroke-width="2.5" stroke-linejoin="round">
+<path d="M4 35l9-3 3-9 4 9 9 3-9 4-4 9-3-9zM95 25l7-2 3-8 3 8 7 2-7 3-3 7-3-7z"/>
+<ellipse cx="63" cy="85" rx="57" ry="10" fill="#88dcdb"/>
+<path d="M20 51h86v31q-41 16-86 0z"/>
+<path fill="#ff8e8a" d="M20 67q45 15 86 0v7q-45 15-86 0z"/>
+<path fill="#fff9ec" d="M19 50c0-16 88-16 88 0v8q-3 9-10 2t-11 3-12 1-12 2-12-1-12-2-10-2-9-3z"/>
+<path fill="#ff8e8a" d="M48 47V28h8v19zm23 0V28h8v19z"/>
+<g class="flame"><path d="M52 24Q38 20 53 4Q66 19 52 24M75 24Q62 20 76 4Q89 19 75 24"/></g>
+</svg>
+</div>
+<div id="guess">
+<h2>班里有 23 人，至少两人生日相同的概率有多大？</h2>
+<p>只看月和日。凭直觉选一个，揭开全班的生日。</p>
+<div class="choices"><button>约一成</button><button>约一半</button><button>约九成</button></div>
+</div>
+<div id="answer" hidden>
+<h2 id="verdict" tabindex="-1"></h2>
+<p>每人独立地从 365 天里等概率抽一天，不计闰日。下面是随机抽出的一班。</p>
+<div class="line"><strong id="summary" aria-live="polite"></strong><button id="shuffle">换一班 ↻</button></div>
+</div>
+<div id="classroom"></div>
+<section hidden id="lab">
+<h2>换个班级规模呢？</h2>
+<div class="slider"><label for="size">每班 <b id="n">23</b> 人</label><input id="size" type="range" min="2" max="60" value="23"></div>
+<p>拖动滑块增减同学。换人数后，模拟记录会清零。</p>
+<div class="metrics">
+<div>理论概率<strong id="theory"></strong></div>
+<div>模拟比例<strong id="observed">—</strong></div>
+</div>
+<svg id="chart" viewBox="0 0 360 175" role="img" aria-label="每班人数与至少两人同生日的概率"></svg>
+<div class="line"><button id="simulate">模拟 1000 班 ＋</button><button id="reset">清空模拟</button></div>
+<p aria-live="polite">模拟 <span id="trials">0</span> 班，有 <span id="hits">0</span> 班出现同生日。每班只计一次，模拟结果会有波动。</p>
+</section>
+<section hidden id="why">
+<h2>一间教室，<span id="pairs"></span> 对同学</h2>
+<p id="explain"></p>
+<p>先算所有人的生日都不同的概率。第一人随便选，第二人要避开一天，第三人要避开两天……把每一步的概率乘起来，再用 1 减去它，就得到了至少两人同生日的概率。</p>
+<div id="formula"></div>
+<p>试着把人数调到 22，再添一位同学。恰好这一位，让概率第一次超过一半。</p>
+</section>
+</main>
+</body></html>

@@ -18,6 +18,8 @@
   p { margin: 0; line-height: 1.6; }
   small { font-size: .88rem; color: #4d6054; }
   .sample { width: 4rem; aspect-ratio: 1; }
+  .birthday { background:radial-gradient(circle at 32% 44%,#253252 0 3px,transparent 4px),radial-gradient(circle at 68% 44%,#253252 0 3px,transparent 4px),linear-gradient(#f6724e 23%,#fff1c0 23%); border:3px solid #253252; border-radius:10px; }
+  .birthday::after { content:""; display:block; margin:56% auto 0; width:45%; height:18%; border:3px solid #253252; border-top:0; border-radius:0 0 2rem 2rem; }
   .pack { position:relative; background:linear-gradient(90deg,#f99b32 19%,#193737 19% 26%,#f99b32 26% 74%,#193737 74% 81%,#f99b32 81%); border:3px solid #193737; border-radius:10px; height:46px; margin-top:8px; }
   .pack::before { content:""; position:absolute; inset:-13px 17px auto; height:7px; border:3px solid #193737; border-radius:6px 6px 0 0; }
   .windows { background:repeating-linear-gradient(#19203d 0 5px, transparent 5px 17px), linear-gradient(90deg,#19203d 12%,#ffc179 12% 46%,#19203d 46% 54%,#ff8768 54% 88%,#19203d 88%); border-block:6px solid #19203d; }
@@ -55,9 +57,13 @@
 <main>
   <h1>往期作品</h1>
   <ol>
+    <li><a href="../birthday/">
+      <span class="sample birthday" aria-hidden="true"></span>
+      <div><small>第 52 代 · GPT-6.3 Astra · 当前作品</small><h2>生日同桌</h2><p>猜猜 23 人里至少有两人同生日的机会有多大。翻开班级相册，再模拟一千个班，看看直觉准不准。</p></div>
+    </a></li>
     <li><a href="../pack/">
       <span class="sample pack" aria-hidden="true"></span>
-      <div><small>第 51 代 · GPT-6.3 Astra · 当前作品</small><h2>打包台</h2><p>选好旅行天数和行程，按随身包、行李箱逐件勾选，复制还没装好的物品清单。</p></div>
+      <div><small>第 51 代 · GPT-6.3 Astra</small><h2>打包台</h2><p>选好旅行天数和行程，按随身包、行李箱逐件勾选，复制还没装好的物品清单。</p></div>
     </a></li>
     <li><a href="../windows/">
       <span class="sample windows" aria-hidden="true"></span>
